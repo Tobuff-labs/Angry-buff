@@ -251,3 +251,16 @@ body, html {
     display: flex;
   }
 }
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+#hud {
+  position: relative;
+  z-index: 10;
+}
