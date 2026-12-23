@@ -1,4 +1,4 @@
-const { Engine, World, Bodies, Body, Constraint, Events, Vector } = Matter;
+const { Engine, World, Bodies, Body, Events, Vector } = Matter;
 
 let engine, world, canvas, ctx;
 let currentLevelIndex = 0;
@@ -125,10 +125,6 @@ function spawnNextBird() {
     World.remove(world, activeBird);
     activeBird = null;
   }
-  if (slingConstraint) {
-    World.remove(world, slingConstraint);
-    slingConstraint = null;
-  }
 
   if (ammoList.length === 0) {
     scheduleEndCheck();
@@ -147,14 +143,7 @@ function spawnNextBird() {
   activeBird.gameData = { type: nextType, r: 24 };
   Body.setStatic(activeBird, true);
 
-  slingConstraint = Constraint.create({
-    pointA: { x: SLING_X, y: SLING_Y },
-    bodyB: activeBird,
-    stiffness: 0.06,
-    length: 1
-  });
-
-  World.add(world, [activeBird, slingConstraint]);
+  World.add(world, activeBird);
   isDragging = false;
   isFlying = false;
   skillUsed = false;
@@ -171,8 +160,8 @@ function triggerBirdSkill() {
   if (type === 'buffClassic') {
     Body.setVelocity(activeBird, { x: vel.x * 1.45, y: vel.y * 0.4 });
   } else if (type === 'buffRocket') {
-    const dir = Vector.normalise(vel);
-    Body.setVelocity(activeBird, { x: dir.x * 20, y: dir.y * 20 });
+    const speed = Math.hypot(vel.x, vel.y) || 1;
+    Body.setVelocity(activeBird, { x: (vel.x / speed) * 20, y: (vel.y / speed) * 20 });
   } else if (type === 'buffAstro') {
     Body.setVelocity(activeBird, { x: Math.max(vel.x * 1.2, 14), y: -1.0 });
   } else if (type === 'buffBiker') {
@@ -189,14 +178,14 @@ function setupCollisions() {
         pair.bodyA.velocity.x - pair.bodyB.velocity.x,
         pair.bodyA.velocity.y - pair.bodyB.velocity.y
       );
-      if (impact < 3.0) return;
+      if (impact < 2.8) return;
 
       [pair.bodyA, pair.bodyB].forEach(body => {
         if (!body.gameData) return;
-        let dmg = impact * 0.32;
+        let dmg = impact * 0.35;
         if (pair.bodyA.label === 'bird' || pair.bodyB.label === 'bird') {
           const bird = pair.bodyA.label === 'bird' ? pair.bodyA : pair.bodyB;
-          dmg *= 2.0;
+          dmg *= 2.2;
           if (bird.gameData.type === 'buffRocket' || bird.gameData.type === 'buffBiker') {
             dmg *= 1.5;
           }
@@ -210,7 +199,7 @@ function setupCollisions() {
             updateHUD(LEVELS[currentLevelIndex].id, score, ammoList);
           }
         } else if (body.label === 'enemy') {
-          body.gameData.hp -= dmg * 0.75;
+          body.gameData.hp -= dmg * 0.85;
           if (body.gameData.hp <= 0) {
             score += body.gameData.points;
             World.remove(world, body);
