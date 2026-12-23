@@ -14,8 +14,12 @@ function enterFullScreen() {
 function resizeCanvas() {
   if (!canvas) canvas = document.getElementById('game-canvas');
   if (!canvas) return;
-  canvas.width = window.innerWidth || document.documentElement.clientWidth || WORLD_W;
-  canvas.height = window.innerHeight || document.documentElement.clientHeight || WORLD_H;
+  const w = window.innerWidth || document.documentElement.clientWidth || WORLD_W;
+  const h = window.innerHeight || document.documentElement.clientHeight || WORLD_H;
+  if (w > 0 && h > 0) {
+    canvas.width = w;
+    canvas.height = h;
+  }
 }
 window.addEventListener('resize', resizeCanvas);
 window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 200));
@@ -40,7 +44,9 @@ function bindInputEvents() {
     }
     if (!activeBird) return;
     const pos = toWorldCoords(x, y);
-    if (Math.hypot(pos.x - activeBird.position.x, pos.y - activeBird.position.y) < 95) {
+    const distToBird = Math.hypot(pos.x - activeBird.position.x, pos.y - activeBird.position.y);
+    const distToSling = Math.hypot(pos.x - SLING_X, pos.y - SLING_Y);
+    if (distToBird < 140 || distToSling < 140) {
       isDragging = true;
       Body.setStatic(activeBird, true);
     }
@@ -51,7 +57,7 @@ function bindInputEvents() {
     const pos = toWorldCoords(x, y);
     const dx = pos.x - SLING_X;
     const dy = pos.y - SLING_Y;
-    const dist = Math.min(Math.hypot(dx, dy), 120);
+    const dist = Math.min(Math.hypot(dx, dy), 125);
     const angle = Math.atan2(dy, dx);
     Body.setPosition(activeBird, {
       x: SLING_X + Math.cos(angle) * dist,
@@ -73,7 +79,7 @@ function bindInputEvents() {
       slingConstraint = null;
     }
     Body.setStatic(activeBird, false);
-    Body.setVelocity(activeBird, { x: dx * 0.24, y: dy * 0.24 });
+    Body.setVelocity(activeBird, { x: dx * 0.145, y: dy * 0.145 });
     isFlying = true;
     showSkillHint();
     scheduleEndCheck();
@@ -111,7 +117,12 @@ function renderLoop() {
   if (!engine || !ctx || !world) return;
   if (canvas.width === 0 || canvas.height === 0) resizeCanvas();
 
-  Engine.update(engine, 1000 / 60);
+  const subSteps = 3;
+  const dt = (1000 / 60) / subSteps;
+  for (let i = 0; i < subSteps; i++) {
+    Engine.update(engine, dt);
+  }
+
   const scaleX = canvas.width / WORLD_W;
   const scaleY = canvas.height / WORLD_H;
 
@@ -137,25 +148,16 @@ function renderLoop() {
     ctx.drawImage(slingImg, SLING_X - 38, SLING_Y - 22, 76, 145);
   }
 
-  if (isDragging && activeBird) {
-    ctx.strokeStyle = '#fef08a';
-    ctx.lineWidth = 5;
+  if (activeBird && !isFlying) {
+    const bx = activeBird.position.x;
+    const by = activeBird.position.y;
+    ctx.strokeStyle = '#78350f';
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(SLING_X - 12, SLING_Y);
-    ctx.lineTo(activeBird.position.x, activeBird.position.y);
-    ctx.lineTo(SLING_X + 14, SLING_Y);
+    ctx.moveTo(SLING_X - 18, SLING_Y - 6);
+    ctx.lineTo(bx, by);
     ctx.stroke();
-
-    const vx = (SLING_X - activeBird.position.x) * 0.24;
-    const vy = (SLING_Y - activeBird.position.y) * 0.24;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-    for (let t = 3; t <= 36; t += 4) {
-      const px = activeBird.position.x + vx * t;
-      const py = activeBird.position.y + vy * t + 0.5 * 0.35 * t * t;
-      ctx.beginPath();
-      ctx.arc(px, py, 3.5, 0, Math.PI * 2);
-      ctx.fill();
-    }
   }
 
   world.bodies.forEach(body => {
@@ -180,6 +182,31 @@ function renderLoop() {
     }
     ctx.restore();
   });
+
+  if (activeBird && !isFlying) {
+    const bx = activeBird.position.x;
+    const by = activeBird.position.y;
+    ctx.strokeStyle = '#b45309';
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(SLING_X + 18, SLING_Y - 4);
+    ctx.lineTo(bx, by);
+    ctx.stroke();
+  }
+
+  if (isDragging && activeBird) {
+    const vx = (SLING_X - activeBird.position.x) * 0.145;
+    const vy = (SLING_Y - activeBird.position.y) * 0.145;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    for (let t = 4; t <= 48; t += 5) {
+      const px = activeBird.position.x + vx * t;
+      const py = activeBird.position.y + vy * t + 0.5 * 0.36 * t * t;
+      ctx.beginPath();
+      ctx.arc(px, py, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
 
   ctx.restore();
 }
@@ -251,7 +278,7 @@ function startLevel(idx) {
   document.getElementById('home-screen').classList.remove('active');
   document.getElementById('game-screen').classList.add('active');
   initGame(idx);
-  setTimeout(resizeCanvas, 100);
+  setTimeout(resizeCanvas, 120);
 }
 
 document.getElementById('btn-home').onclick = () => {
