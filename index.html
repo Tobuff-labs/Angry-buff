@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Angry Buffalo - $TOBUFF</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
+
+</head>
+<body>
+  <div id="rotate-overlay">
+    <div class="rotate-box">
+      <div class="phone-icon">📱</div>
+      <h2>Rotate Your Device</h2>
+      <p>Please play Angry Buffalo in landscape mode.</p>
+    </div>
+  </div>
+
+  <div id="home-screen" class="screen active">
+    <div class="title-card">
+      <span class="badge">$TOBUFF EDITION</span>
+      <h1>ANGRY BUFFALO</h1>
+      <p>Defend Toraja from Trombo's Bear Army!</p>
+      <div class="level-grid" id="level-buttons"></div>
+    </div>
+  </div>
+
+  <div id="game-screen" class="screen">
+    <div id="hud">
+      <div class="hud-left">
+        <button id="btn-home" class="hud-btn">MENU</button>
+        <button id="btn-restart" class="hud-btn">RESTART</button>
+      </div>
+      <div class="hud-center">
+        <span id="hud-level">LEVEL 1</span>
+        <span id="hud-score">SCORE: 0</span>
+      </div>
+      <div class="hud-right" id="ammo-queue"></div>
+    </div>
+    <div id="skill-hint">TAP SCREEN MID-AIR TO USE BUFF SKILL!</div>
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <div id="end-modal" class="modal">
+    <div class="modal-card">
+      <h2 id="end-title">VICTORY!</h2>
+      <div id="star-display" class="stars">⭐⭐⭐</div>
+      <p id="end-score">Score: 0</p>
+      <div class="modal-actions">
+        <button id="btn-modal-retry" class="action-btn secondary">RETRY</button>
+        <button id="btn-modal-next" class="action-btn primary">NEXT LEVEL</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
