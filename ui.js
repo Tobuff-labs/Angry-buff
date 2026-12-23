@@ -2,6 +2,15 @@ let unlockedLevel = parseInt(localStorage.getItem('ab_unlocked') || '1', 10);
 canvas = document.getElementById('game-canvas');
 ctx = canvas ? canvas.getContext('2d') : null;
 
+function enterFullScreen() {
+  const el = document.documentElement;
+  if (el.requestFullscreen) {
+    el.requestFullscreen().catch(() => {});
+  } else if (el.webkitRequestFullscreen) {
+    el.webkitRequestFullscreen();
+  }
+}
+
 function resizeCanvas() {
   if (!canvas) canvas = document.getElementById('game-canvas');
   if (!canvas) return;
@@ -31,7 +40,7 @@ function bindInputEvents() {
     }
     if (!activeBird) return;
     const pos = toWorldCoords(x, y);
-    if (Math.hypot(pos.x - activeBird.position.x, pos.y - activeBird.position.y) < 75) {
+    if (Math.hypot(pos.x - activeBird.position.x, pos.y - activeBird.position.y) < 95) {
       isDragging = true;
       Body.setStatic(activeBird, true);
     }
@@ -42,7 +51,7 @@ function bindInputEvents() {
     const pos = toWorldCoords(x, y);
     const dx = pos.x - SLING_X;
     const dy = pos.y - SLING_Y;
-    const dist = Math.min(Math.hypot(dx, dy), 115);
+    const dist = Math.min(Math.hypot(dx, dy), 120);
     const angle = Math.atan2(dy, dx);
     Body.setPosition(activeBird, {
       x: SLING_X + Math.cos(angle) * dist,
@@ -55,14 +64,16 @@ function bindInputEvents() {
     isDragging = false;
     const dx = SLING_X - activeBird.position.x;
     const dy = SLING_Y - activeBird.position.y;
-    if (Math.hypot(dx, dy) < 18) {
+    if (Math.hypot(dx, dy) < 15) {
       Body.setPosition(activeBird, { x: SLING_X, y: SLING_Y });
       return;
     }
+    if (slingConstraint) {
+      World.remove(world, slingConstraint);
+      slingConstraint = null;
+    }
     Body.setStatic(activeBird, false);
     Body.setVelocity(activeBird, { x: dx * 0.24, y: dy * 0.24 });
-    World.remove(world, slingConstraint);
-    slingConstraint = null;
     isFlying = true;
     showSkillHint();
     scheduleEndCheck();
@@ -74,17 +85,25 @@ function bindInputEvents() {
 
   canvas.addEventListener('touchstart', e => {
     e.preventDefault();
-    const t = e.touches[0];
-    startDrag(t.clientX, t.clientY);
+    if (e.touches.length > 0) {
+      startDrag(e.touches[0].clientX, e.touches[0].clientY);
+    }
   }, { passive: false });
 
-  window.addEventListener('touchmove', e => {
+  canvas.addEventListener('touchmove', e => {
+    e.preventDefault();
     if (!isDragging) return;
-    const t = e.touches[0];
-    moveDrag(t.clientX, t.clientY);
+    if (e.touches.length > 0) {
+      moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+    }
   }, { passive: false });
 
-  window.addEventListener('touchend', endDrag);
+  canvas.addEventListener('touchend', e => {
+    e.preventDefault();
+    endDrag();
+  }, { passive: false });
+
+  canvas.addEventListener('touchcancel', endDrag);
 }
 
 function renderLoop() {
@@ -227,11 +246,12 @@ function renderLevelMenu() {
 }
 
 function startLevel(idx) {
+  enterFullScreen();
   document.getElementById('end-modal').classList.remove('active');
   document.getElementById('home-screen').classList.remove('active');
   document.getElementById('game-screen').classList.add('active');
   initGame(idx);
-  resizeCanvas();
+  setTimeout(resizeCanvas, 100);
 }
 
 document.getElementById('btn-home').onclick = () => {
