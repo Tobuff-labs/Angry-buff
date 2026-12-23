@@ -306,3 +306,7 @@ document.getElementById('btn-modal-retry').onclick = () => startLevel(currentLev
 document.getElementById('btn-modal-next').onclick = () => startLevel(currentLevelIndex + 1);
 
 preloadAssets(() => {
+  renderLevelMenu();
+  bindInputEvents();
+  renderLoop();
+});
