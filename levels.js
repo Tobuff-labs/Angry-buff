@@ -20,7 +20,7 @@ const LEVELS = [
   {
     id: 1,
     name: "TONGKONAN GATE",
-    bg: ASSETS.bgDay,
+    bg: 'bgDay',
     ammo: ['buffClassic', 'buffClassic', 'buffAstro'],
     blocks: [
       { type: 'wood', x: 760, y: 460, w: 22, h: 110 },
@@ -31,14 +31,14 @@ const LEVELS = [
       { type: 'wood', x: 820, y: 288, w: 130, h: 20 }
     ],
     enemies: [
-      { type: 'bearHalfRobot', x: 820, y: 485, hp: 1, r: 24 },
-      { type: 'bearHalfRobot', x: 820, y: 360, hp: 1, r: 24 }
+      { type: 'bearHalfRobot', x: 820, y: 485, hp: 1.5, r: 24 },
+      { type: 'bearHalfRobot', x: 820, y: 360, hp: 1.5, r: 24 }
     ]
   },
   {
     id: 2,
     name: "SKY RAID",
-    bg: ASSETS.bgDay,
+    bg: 'bgDay',
     ammo: ['buffAstro', 'buffClassic', 'buffRocket'],
     blocks: [
       { type: 'wood',  x: 680, y: 460, w: 22, h: 110 },
@@ -50,15 +50,15 @@ const LEVELS = [
       { type: 'iron',  x: 820, y: 210, w: 130, h: 18, static: true }
     ],
     enemies: [
-      { type: 'bearHalfRobot', x: 725, y: 485, hp: 1, r: 24 },
-      { type: 'bearRobot',     x: 930, y: 480, hp: 2, r: 26 },
-      { type: 'bearParachute', x: 820, y: 175, hp: 1, r: 24 }
+      { type: 'bearHalfRobot', x: 725, y: 485, hp: 1.5, r: 24 },
+      { type: 'bearRobot',     x: 930, y: 480, hp: 2.8, r: 26 },
+      { type: 'bearParachute', x: 820, y: 175, hp: 1.4, r: 24 }
     ]
   },
   {
     id: 3,
     name: "BURAKE FORTRESS",
-    bg: ASSETS.bgSunset,
+    bg: 'bgSunset',
     ammo: ['buffBiker', 'buffRocket', 'buffClassic', 'buffAstro'],
     blocks: [
       { type: 'stone', x: 720, y: 450, w: 26, h: 130 },
@@ -70,15 +70,15 @@ const LEVELS = [
       { type: 'stone', x: 820, y: 270, w: 160, h: 22 }
     ],
     enemies: [
-      { type: 'bearRobot',     x: 770, y: 480, hp: 2, r: 26 },
-      { type: 'bearRobot',     x: 870, y: 480, hp: 2, r: 26 },
-      { type: 'bearHalfRobot', x: 820, y: 335, hp: 1, r: 24 }
+      { type: 'bearRobot',     x: 770, y: 480, hp: 2.8, r: 26 },
+      { type: 'bearRobot',     x: 870, y: 480, hp: 2.8, r: 26 },
+      { type: 'bearHalfRobot', x: 820, y: 335, hp: 1.5, r: 24 }
     ]
   },
   {
     id: 4,
     name: "TROMBO'S CITADEL",
-    bg: ASSETS.bgSunset,
+    bg: 'bgSunset',
     ammo: ['buffAstro', 'buffRocket', 'buffBiker', 'buffClassic'],
     blocks: [
       { type: 'stone', x: 690, y: 450, w: 26, h: 130 },
@@ -92,9 +92,9 @@ const LEVELS = [
       { type: 'iron',  x: 730, y: 190, w: 120, h: 18, static: true }
     ],
     enemies: [
-      { type: 'bearRobot',     x: 750, y: 480, hp: 2, r: 26 },
-      { type: 'bearTrombo',    x: 880, y: 470, hp: 4, r: 34 },
-      { type: 'bearParachute', x: 730, y: 155, hp: 1, r: 24 }
+      { type: 'bearRobot',     x: 750, y: 480, hp: 2.8, r: 26 },
+      { type: 'bearTrombo',    x: 880, y: 470, hp: 6.0, r: 34 },
+      { type: 'bearParachute', x: 730, y: 155, hp: 1.4, r: 24 }
     ]
   }
 ];
