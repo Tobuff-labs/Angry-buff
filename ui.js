@@ -1,6 +1,7 @@
 let unlockedLevel = parseInt(localStorage.getItem('ab_unlocked') || '1', 10);
 canvas = document.getElementById('game-canvas');
 ctx = canvas ? canvas.getContext('2d') : null;
+let flightTrail = [];
 
 function enterFullScreen() {
   const el = document.documentElement;
@@ -78,8 +79,9 @@ function bindInputEvents() {
       World.remove(world, slingConstraint);
       slingConstraint = null;
     }
+    flightTrail = [];
     Body.setStatic(activeBird, false);
-    Body.setVelocity(activeBird, { x: dx * 0.145, y: dy * 0.145 });
+    Body.setVelocity(activeBird, { x: dx * 0.21, y: dy * 0.21 });
     isFlying = true;
     showSkillHint();
     scheduleEndCheck();
@@ -117,10 +119,13 @@ function renderLoop() {
   if (!engine || !ctx || !world) return;
   if (canvas.width === 0 || canvas.height === 0) resizeCanvas();
 
-  const subSteps = 3;
-  const dt = (1000 / 60) / subSteps;
-  for (let i = 0; i < subSteps; i++) {
-    Engine.update(engine, dt);
+  Engine.update(engine, 1000 / 60);
+
+  if (isFlying && activeBird) {
+    if (flightTrail.length === 0 || Math.hypot(activeBird.position.x - flightTrail[flightTrail.length - 1].x, activeBird.position.y - flightTrail[flightTrail.length - 1].y) > 18) {
+      flightTrail.push({ x: activeBird.position.x, y: activeBird.position.y });
+      if (flightTrail.length > 35) flightTrail.shift();
+    }
   }
 
   const scaleX = canvas.width / WORLD_W;
@@ -148,14 +153,21 @@ function renderLoop() {
     ctx.drawImage(slingImg, SLING_X - 38, SLING_Y - 22, 76, 145);
   }
 
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+  flightTrail.forEach(pt => {
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
   if (activeBird && !isFlying) {
     const bx = activeBird.position.x;
     const by = activeBird.position.y;
-    ctx.strokeStyle = '#78350f';
+    ctx.strokeStyle = '#5c2d0c';
     ctx.lineWidth = 7;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(SLING_X - 18, SLING_Y - 6);
+    ctx.moveTo(SLING_X - 22, SLING_Y - 12);
     ctx.lineTo(bx, by);
     ctx.stroke();
   }
@@ -186,22 +198,22 @@ function renderLoop() {
   if (activeBird && !isFlying) {
     const bx = activeBird.position.x;
     const by = activeBird.position.y;
-    ctx.strokeStyle = '#b45309';
+    ctx.strokeStyle = '#9a3412';
     ctx.lineWidth = 7;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(SLING_X + 18, SLING_Y - 4);
+    ctx.moveTo(SLING_X + 20, SLING_Y - 10);
     ctx.lineTo(bx, by);
     ctx.stroke();
   }
 
   if (isDragging && activeBird) {
-    const vx = (SLING_X - activeBird.position.x) * 0.145;
-    const vy = (SLING_Y - activeBird.position.y) * 0.145;
+    const vx = (SLING_X - activeBird.position.x) * 0.21;
+    const vy = (SLING_Y - activeBird.position.y) * 0.21;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-    for (let t = 4; t <= 48; t += 5) {
+    for (let t = 3; t <= 36; t += 4) {
       const px = activeBird.position.x + vx * t;
-      const py = activeBird.position.y + vy * t + 0.5 * 0.36 * t * t;
+      const py = activeBird.position.y + vy * t + 0.5 * 0.34 * t * t;
       ctx.beginPath();
       ctx.arc(px, py, 3.8, 0, Math.PI * 2);
       ctx.fill();
@@ -274,6 +286,7 @@ function renderLevelMenu() {
 
 function startLevel(idx) {
   enterFullScreen();
+  flightTrail = [];
   document.getElementById('end-modal').classList.remove('active');
   document.getElementById('home-screen').classList.remove('active');
   document.getElementById('game-screen').classList.add('active');
@@ -293,7 +306,3 @@ document.getElementById('btn-modal-retry').onclick = () => startLevel(currentLev
 document.getElementById('btn-modal-next').onclick = () => startLevel(currentLevelIndex + 1);
 
 preloadAssets(() => {
-  renderLevelMenu();
-  bindInputEvents();
-  renderLoop();
-});
