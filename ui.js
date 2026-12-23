@@ -1,11 +1,15 @@
 let unlockedLevel = parseInt(localStorage.getItem('ab_unlocked') || '1', 10);
+canvas = document.getElementById('game-canvas');
+ctx = canvas ? canvas.getContext('2d') : null;
 
 function resizeCanvas() {
+  if (!canvas) canvas = document.getElementById('game-canvas');
   if (!canvas) return;
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  canvas.width = window.innerWidth || document.documentElement.clientWidth || WORLD_W;
+  canvas.height = window.innerHeight || document.documentElement.clientHeight || WORLD_H;
 }
 window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 200));
 
 function toWorldCoords(clientX, clientY) {
   const rect = canvas.getBoundingClientRect();
@@ -16,6 +20,9 @@ function toWorldCoords(clientX, clientY) {
 }
 
 function bindInputEvents() {
+  if (!canvas) canvas = document.getElementById('game-canvas');
+  if (!canvas) return;
+
   const startDrag = (x, y) => {
     if (levelEnded) return;
     if (isFlying) {
@@ -82,7 +89,8 @@ function bindInputEvents() {
 
 function renderLoop() {
   requestAnimationFrame(renderLoop);
-  if (!engine || !ctx) return;
+  if (!engine || !ctx || !world) return;
+  if (canvas.width === 0 || canvas.height === 0) resizeCanvas();
 
   Engine.update(engine, 1000 / 60);
   const scaleX = canvas.width / WORLD_W;
@@ -91,16 +99,23 @@ function renderLoop() {
   ctx.save();
   ctx.scale(scaleX, scaleY);
 
-  const bgImg = loadedImages[LEVELS[currentLevelIndex].bg === ASSETS.bgSunset ? 'bgSunset' : 'bgDay'];
-  if (bgImg) ctx.drawImage(bgImg, 0, 0, WORLD_W, WORLD_H);
+  const lvlBgKey = LEVELS[currentLevelIndex].bg;
+  const bgImg = loadedImages[lvlBgKey] || loadedImages[lvlBgKey === ASSETS.bgSunset ? 'bgSunset' : 'bgDay'];
+  if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
+    ctx.drawImage(bgImg, 0, 0, WORLD_W, WORLD_H);
+  } else {
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+  }
 
   ctx.fillStyle = '#3f2305';
   ctx.fillRect(0, GROUND_Y, WORLD_W, WORLD_H - GROUND_Y);
   ctx.fillStyle = '#4d7c0f';
   ctx.fillRect(0, GROUND_Y, WORLD_W, 10);
 
-  if (loadedImages.slingshot) {
-    ctx.drawImage(loadedImages.slingshot, SLING_X - 38, SLING_Y - 22, 76, 145);
+  const slingImg = loadedImages.slingshot;
+  if (slingImg && slingImg.complete && slingImg.naturalWidth > 0) {
+    ctx.drawImage(slingImg, SLING_X - 38, SLING_Y - 22, 76, 145);
   }
 
   if (isDragging && activeBird) {
@@ -127,7 +142,7 @@ function renderLoop() {
   world.bodies.forEach(body => {
     if (!body.gameData) return;
     const img = loadedImages[body.gameData.type];
-    if (!img) return;
+    if (!img || !img.complete || img.naturalWidth === 0) return;
 
     ctx.save();
     ctx.translate(body.position.x, body.position.y);
@@ -216,6 +231,7 @@ function startLevel(idx) {
   document.getElementById('home-screen').classList.remove('active');
   document.getElementById('game-screen').classList.add('active');
   initGame(idx);
+  resizeCanvas();
 }
 
 document.getElementById('btn-home').onclick = () => {
