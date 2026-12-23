@@ -2,6 +2,8 @@ let unlockedLevel = parseInt(localStorage.getItem('ab_unlocked') || '1', 10);
 canvas = document.getElementById('game-canvas');
 ctx = canvas ? canvas.getContext('2d') : null;
 let flightTrail = [];
+let slingAnchorX = SLING_X;
+let slingAnchorY = SLING_Y;
 
 function enterFullScreen() {
   const el = document.documentElement;
@@ -45,11 +47,10 @@ function bindInputEvents() {
     }
     if (!activeBird) return;
     const pos = toWorldCoords(x, y);
-    const distToBird = Math.hypot(pos.x - activeBird.position.x, pos.y - activeBird.position.y);
+    const distToBird = Math.hypot(pos.x - slingAnchorX, pos.y - slingAnchorY);
     const distToSling = Math.hypot(pos.x - SLING_X, pos.y - SLING_Y);
     if (distToBird < 140 || distToSling < 140) {
       isDragging = true;
-      Body.setStatic(activeBird, true);
     }
   };
 
@@ -60,28 +61,36 @@ function bindInputEvents() {
     const dy = pos.y - SLING_Y;
     const dist = Math.min(Math.hypot(dx, dy), 125);
     const angle = Math.atan2(dy, dx);
-    Body.setPosition(activeBird, {
-      x: SLING_X + Math.cos(angle) * dist,
-      y: SLING_Y + Math.sin(angle) * dist
-    });
+    slingAnchorX = SLING_X + Math.cos(angle) * dist;
+    slingAnchorY = SLING_Y + Math.sin(angle) * dist;
   };
 
   const endDrag = () => {
     if (!isDragging || !activeBird) return;
     isDragging = false;
-    const dx = SLING_X - activeBird.position.x;
-    const dy = SLING_Y - activeBird.position.y;
+    const dx = SLING_X - slingAnchorX;
+    const dy = SLING_Y - slingAnchorY;
     if (Math.hypot(dx, dy) < 15) {
-      Body.setPosition(activeBird, { x: SLING_X, y: SLING_Y });
+      slingAnchorX = SLING_X;
+      slingAnchorY = SLING_Y;
       return;
     }
-    if (slingConstraint) {
-      World.remove(world, slingConstraint);
-      slingConstraint = null;
-    }
-    flightTrail = [];
-    Body.setStatic(activeBird, false);
+
+    const oldType = activeBird.gameData.type;
+    World.remove(world, activeBird);
+
+    activeBird = Bodies.circle(slingAnchorX, slingAnchorY, 24, {
+      density: oldType === 'buffBiker' ? 0.005 : 0.0035,
+      restitution: 0.35,
+      friction: 0.5,
+      frictionAir: 0.004,
+      label: 'bird'
+    });
+    activeBird.gameData = { type: oldType, r: 24 };
+    World.add(world, activeBird);
     Body.setVelocity(activeBird, { x: dx * 0.21, y: dy * 0.21 });
+
+    flightTrail = [];
     isFlying = true;
     showSkillHint();
     scheduleEndCheck();
@@ -119,6 +128,16 @@ function renderLoop() {
   if (!engine || !ctx || !world) return;
   if (canvas.width === 0 || canvas.height === 0) resizeCanvas();
 
+  if (activeBird && !isFlying) {
+    if (!isDragging) {
+      slingAnchorX = SLING_X;
+      slingAnchorY = SLING_Y;
+    }
+    Body.setPosition(activeBird, { x: slingAnchorX, y: slingAnchorY });
+    Body.setVelocity(activeBird, { x: 0, y: 0 });
+    Body.setAngularVelocity(activeBird, 0);
+  }
+
   Engine.update(engine, 1000 / 60);
 
   if (isFlying && activeBird) {
@@ -153,7 +172,7 @@ function renderLoop() {
     ctx.drawImage(slingImg, SLING_X - 38, SLING_Y - 22, 76, 145);
   }
 
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
   flightTrail.forEach(pt => {
     ctx.beginPath();
     ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
@@ -161,14 +180,12 @@ function renderLoop() {
   });
 
   if (activeBird && !isFlying) {
-    const bx = activeBird.position.x;
-    const by = activeBird.position.y;
     ctx.strokeStyle = '#5c2d0c';
     ctx.lineWidth = 7;
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(SLING_X - 22, SLING_Y - 12);
-    ctx.lineTo(bx, by);
+    ctx.lineTo(slingAnchorX, slingAnchorY);
     ctx.stroke();
   }
 
@@ -196,24 +213,22 @@ function renderLoop() {
   });
 
   if (activeBird && !isFlying) {
-    const bx = activeBird.position.x;
-    const by = activeBird.position.y;
     ctx.strokeStyle = '#9a3412';
     ctx.lineWidth = 7;
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(SLING_X + 20, SLING_Y - 10);
-    ctx.lineTo(bx, by);
+    ctx.lineTo(slingAnchorX, slingAnchorY);
     ctx.stroke();
   }
 
   if (isDragging && activeBird) {
-    const vx = (SLING_X - activeBird.position.x) * 0.21;
-    const vy = (SLING_Y - activeBird.position.y) * 0.21;
+    const vx = (SLING_X - slingAnchorX) * 0.21;
+    const vy = (SLING_Y - slingAnchorY) * 0.21;
     ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
     for (let t = 3; t <= 36; t += 4) {
-      const px = activeBird.position.x + vx * t;
-      const py = activeBird.position.y + vy * t + 0.5 * 0.34 * t * t;
+      const px = slingAnchorX + vx * t;
+      const py = slingAnchorY + vy * t + 0.5 * 0.34 * t * t;
       ctx.beginPath();
       ctx.arc(px, py, 3.8, 0, Math.PI * 2);
       ctx.fill();
@@ -287,6 +302,8 @@ function renderLevelMenu() {
 function startLevel(idx) {
   enterFullScreen();
   flightTrail = [];
+  slingAnchorX = SLING_X;
+  slingAnchorY = SLING_Y;
   document.getElementById('end-modal').classList.remove('active');
   document.getElementById('home-screen').classList.remove('active');
   document.getElementById('game-screen').classList.add('active');
