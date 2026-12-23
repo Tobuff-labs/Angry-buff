@@ -57,14 +57,14 @@ function initGame(levelIdx) {
 
   engine = Engine.create();
   world = engine.world;
-  engine.gravity.y = 1.05;
+  engine.gravity.y = 1.0;
 
-  const ground = Bodies.rectangle(WORLD_W / 2, GROUND_Y + 25, WORLD_W + 400, 50, {
+  const ground = Bodies.rectangle(WORLD_W / 2, GROUND_Y + 25, WORLD_W + 600, 50, {
     isStatic: true,
     friction: 0.9,
     label: 'ground'
   });
-  const wallRight = Bodies.rectangle(WORLD_W + 80, WORLD_H / 2, 40, WORLD_H * 2, {
+  const wallRight = Bodies.rectangle(WORLD_W + 120, WORLD_H / 2, 60, WORLD_H * 2, {
     isStatic: true,
     label: 'wall'
   });
@@ -120,6 +120,16 @@ function getMaterialProps(type) {
 
 function spawnNextBird() {
   if (levelEnded) return;
+
+  if (activeBird) {
+    World.remove(world, activeBird);
+    activeBird = null;
+  }
+  if (slingConstraint) {
+    World.remove(world, slingConstraint);
+    slingConstraint = null;
+  }
+
   if (ammoList.length === 0) {
     scheduleEndCheck();
     return;
@@ -128,13 +138,13 @@ function spawnNextBird() {
   const nextType = ammoList.shift();
   updateHUD(LEVELS[currentLevelIndex].id, score, ammoList);
 
-  activeBird = Bodies.circle(SLING_X, SLING_Y, 22, {
-    density: nextType === 'buffBiker' ? 0.005 : 0.003,
+  activeBird = Bodies.circle(SLING_X, SLING_Y, 24, {
+    density: nextType === 'buffBiker' ? 0.005 : 0.0035,
     restitution: 0.35,
     friction: 0.5,
     label: 'bird'
   });
-  activeBird.gameData = { type: nextType, r: 22 };
+  activeBird.gameData = { type: nextType, r: 24 };
   Body.setStatic(activeBird, true);
 
   slingConstraint = Constraint.create({
@@ -145,6 +155,7 @@ function spawnNextBird() {
   });
 
   World.add(world, [activeBird, slingConstraint]);
+  isDragging = false;
   isFlying = false;
   skillUsed = false;
 }
@@ -158,35 +169,35 @@ function triggerBirdSkill() {
   const vel = activeBird.velocity;
 
   if (type === 'buffClassic') {
-    Body.setVelocity(activeBird, { x: vel.x * 1.65, y: vel.y * 0.4 });
+    Body.setVelocity(activeBird, { x: vel.x * 1.45, y: vel.y * 0.4 });
   } else if (type === 'buffRocket') {
     const dir = Vector.normalise(vel);
-    Body.setVelocity(activeBird, { x: dir.x * 26, y: dir.y * 26 });
+    Body.setVelocity(activeBird, { x: dir.x * 20, y: dir.y * 20 });
   } else if (type === 'buffAstro') {
-    Body.setVelocity(activeBird, { x: Math.max(vel.x * 1.25, 16), y: -1.5 });
+    Body.setVelocity(activeBird, { x: Math.max(vel.x * 1.2, 14), y: -1.0 });
   } else if (type === 'buffBiker') {
-    Body.setVelocity(activeBird, { x: 1.5, y: 24 });
+    Body.setVelocity(activeBird, { x: 1.5, y: 20 });
   }
 }
 
 function setupCollisions() {
   Events.on(engine, 'collisionStart', event => {
-    if (Date.now() - levelStartTime < 1200) return;
+    if (Date.now() - levelStartTime < 1000) return;
 
     event.pairs.forEach(pair => {
-      const impact = pair.collision.depth * Math.hypot(
+      const impact = Math.max(pair.collision.depth, 1) * Math.hypot(
         pair.bodyA.velocity.x - pair.bodyB.velocity.x,
         pair.bodyA.velocity.y - pair.bodyB.velocity.y
       );
-      if (impact < 4.2) return;
+      if (impact < 3.0) return;
 
       [pair.bodyA, pair.bodyB].forEach(body => {
         if (!body.gameData) return;
-        let dmg = impact * 0.25;
+        let dmg = impact * 0.32;
         if (pair.bodyA.label === 'bird' || pair.bodyB.label === 'bird') {
           const bird = pair.bodyA.label === 'bird' ? pair.bodyA : pair.bodyB;
-          dmg *= 1.8;
-          if (bird.gameData.type === 'buffRocket' || bird.bodyB?.gameData?.type === 'buffBiker' || bird.gameData.type === 'buffBiker') {
+          dmg *= 2.0;
+          if (bird.gameData.type === 'buffRocket' || bird.gameData.type === 'buffBiker') {
             dmg *= 1.5;
           }
         }
@@ -199,7 +210,7 @@ function setupCollisions() {
             updateHUD(LEVELS[currentLevelIndex].id, score, ammoList);
           }
         } else if (body.label === 'enemy') {
-          body.gameData.hp -= dmg * 0.65;
+          body.gameData.hp -= dmg * 0.75;
           if (body.gameData.hp <= 0) {
             score += body.gameData.points;
             World.remove(world, body);
@@ -237,5 +248,5 @@ function scheduleEndCheck() {
     } else {
       spawnNextBird();
     }
-  }, 3800);
+  }, 3200);
 }
