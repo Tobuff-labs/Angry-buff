@@ -12,6 +12,7 @@ let isFlying = false;
 let skillUsed = false;
 let levelEnded = false;
 let checkEndTimer = null;
+let levelStartTime = 0;
 
 const WORLD_W = 1100;
 const WORLD_H = 560;
@@ -44,6 +45,7 @@ function initGame(levelIdx) {
   isFlying = false;
   skillUsed = false;
   levelEnded = false;
+  levelStartTime = Date.now();
   clearTimeout(checkEndTimer);
 
   updateHUD(lvl.id, score, ammoList);
@@ -74,7 +76,7 @@ function initGame(levelIdx) {
       isStatic: !!b.static,
       density: props.density,
       friction: 0.7,
-      restitution: 0.15,
+      restitution: 0.1,
       label: 'block'
     });
     body.gameData = {
@@ -92,7 +94,7 @@ function initGame(levelIdx) {
     const body = Bodies.circle(e.x, e.y, e.r, {
       density: 0.002,
       friction: 0.6,
-      restitution: 0.25,
+      restitution: 0.15,
       label: 'enemy'
     });
     body.gameData = {
@@ -169,20 +171,23 @@ function triggerBirdSkill() {
 
 function setupCollisions() {
   Events.on(engine, 'collisionStart', event => {
+    if (Date.now() - levelStartTime < 1200) return;
+
     event.pairs.forEach(pair => {
       const impact = pair.collision.depth * Math.hypot(
         pair.bodyA.velocity.x - pair.bodyB.velocity.x,
         pair.bodyA.velocity.y - pair.bodyB.velocity.y
       );
-      if (impact < 2.2) return;
+      if (impact < 4.2) return;
 
       [pair.bodyA, pair.bodyB].forEach(body => {
         if (!body.gameData) return;
-        let dmg = impact * 0.38;
+        let dmg = impact * 0.25;
         if (pair.bodyA.label === 'bird' || pair.bodyB.label === 'bird') {
           const bird = pair.bodyA.label === 'bird' ? pair.bodyA : pair.bodyB;
-          if (bird.gameData.type === 'buffRocket' || bird.gameData.type === 'buffBiker') {
-            dmg *= 1.6;
+          dmg *= 1.8;
+          if (bird.gameData.type === 'buffRocket' || bird.bodyB?.gameData?.type === 'buffBiker' || bird.gameData.type === 'buffBiker') {
+            dmg *= 1.5;
           }
         }
 
@@ -194,7 +199,7 @@ function setupCollisions() {
             updateHUD(LEVELS[currentLevelIndex].id, score, ammoList);
           }
         } else if (body.label === 'enemy') {
-          body.gameData.hp -= dmg * 0.55;
+          body.gameData.hp -= dmg * 0.65;
           if (body.gameData.hp <= 0) {
             score += body.gameData.points;
             World.remove(world, body);
