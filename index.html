@@ -4,9 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Angry Buffalo - $TOBUFF</title>
-  <link rel="stylesheet" href="style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
-
+  <link rel="stylesheet" href="style.css?v=6" />
+  <script src="https://cloudflare.com"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      touch-action: none;
+    }
+    #game-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      touch-action: none;
+    }
+    #hud {
+      position: relative;
+      z-index: 10;
+    }
+    #skill-hint {
+      z-index: 10;
+    }
+  </style>
 </head>
 <body>
   <div id="rotate-overlay">
@@ -19,10 +44,10 @@
 
   <div id="home-screen" class="screen active">
     <div class="title-card">
-      <span class="badge">$TOBUFF EDITION</span>
+      <div class="badge">$TOBUFF ARCADE</div>
       <h1>ANGRY BUFFALO</h1>
-      <p>Defend Toraja from Trombo's Bear Army!</p>
-      <div class="level-grid" id="level-buttons"></div>
+      <p>Launch the Toraja Buffaloes to smash Bear Trombo's fortresses!</p>
+      <div id="level-buttons" class="level-grid"></div>
     </div>
   </div>
 
@@ -38,7 +63,7 @@
       </div>
       <div class="hud-right" id="ammo-queue"></div>
     </div>
-    <div id="skill-hint">TAP SCREEN MID-AIR TO USE BUFF SKILL!</div>
+    <div id="skill-hint">TAP SCREEN MID-AIR FOR SKILL!</div>
     <canvas id="game-canvas"></canvas>
   </div>
 
@@ -54,8 +79,8 @@
     </div>
   </div>
 
-  <script src="levels.js"></script>
-  <script src="game.js"></script>
-  <script src="ui.js"></script>
+  <script src="levels.js?v=6"></script>
+  <script src="game.js?v=6"></script>
+  <script src="ui.js?v=6"></script>
 </body>
 </html>
