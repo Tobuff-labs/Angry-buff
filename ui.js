@@ -1,0 +1,236 @@
+let unlockedLevel = parseInt(localStorage.getItem('ab_unlocked') || '1', 10);
+
+function resizeCanvas() {
+  if (!canvas) return;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+
+function toWorldCoords(clientX, clientY) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: ((clientX - rect.left) / rect.width) * WORLD_W,
+    y: ((clientY - rect.top) / rect.height) * WORLD_H
+  };
+}
+
+function bindInputEvents() {
+  const startDrag = (x, y) => {
+    if (levelEnded) return;
+    if (isFlying) {
+      triggerBirdSkill();
+      return;
+    }
+    if (!activeBird) return;
+    const pos = toWorldCoords(x, y);
+    if (Math.hypot(pos.x - activeBird.position.x, pos.y - activeBird.position.y) < 75) {
+      isDragging = true;
+      Body.setStatic(activeBird, true);
+    }
+  };
+
+  const moveDrag = (x, y) => {
+    if (!isDragging || !activeBird) return;
+    const pos = toWorldCoords(x, y);
+    const dx = pos.x - SLING_X;
+    const dy = pos.y - SLING_Y;
+    const dist = Math.min(Math.hypot(dx, dy), 115);
+    const angle = Math.atan2(dy, dx);
+    Body.setPosition(activeBird, {
+      x: SLING_X + Math.cos(angle) * dist,
+      y: SLING_Y + Math.sin(angle) * dist
+    });
+  };
+
+  const endDrag = () => {
+    if (!isDragging || !activeBird) return;
+    isDragging = false;
+    const dx = SLING_X - activeBird.position.x;
+    const dy = SLING_Y - activeBird.position.y;
+    if (Math.hypot(dx, dy) < 18) {
+      Body.setPosition(activeBird, { x: SLING_X, y: SLING_Y });
+      return;
+    }
+    Body.setStatic(activeBird, false);
+    Body.setVelocity(activeBird, { x: dx * 0.24, y: dy * 0.24 });
+    World.remove(world, slingConstraint);
+    slingConstraint = null;
+    isFlying = true;
+    showSkillHint();
+    scheduleEndCheck();
+  };
+
+  canvas.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+  window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+  window.addEventListener('mouseup', endDrag);
+
+  canvas.addEventListener('touchstart', e => {
+    e.preventDefault();
+    const t = e.touches[0];
+    startDrag(t.clientX, t.clientY);
+  }, { passive: false });
+
+  window.addEventListener('touchmove', e => {
+    if (!isDragging) return;
+    const t = e.touches[0];
+    moveDrag(t.clientX, t.clientY);
+  }, { passive: false });
+
+  window.addEventListener('touchend', endDrag);
+}
+
+function renderLoop() {
+  requestAnimationFrame(renderLoop);
+  if (!engine || !ctx) return;
+
+  Engine.update(engine, 1000 / 60);
+  const scaleX = canvas.width / WORLD_W;
+  const scaleY = canvas.height / WORLD_H;
+
+  ctx.save();
+  ctx.scale(scaleX, scaleY);
+
+  const bgImg = loadedImages[LEVELS[currentLevelIndex].bg === ASSETS.bgSunset ? 'bgSunset' : 'bgDay'];
+  if (bgImg) ctx.drawImage(bgImg, 0, 0, WORLD_W, WORLD_H);
+
+  ctx.fillStyle = '#3f2305';
+  ctx.fillRect(0, GROUND_Y, WORLD_W, WORLD_H - GROUND_Y);
+  ctx.fillStyle = '#4d7c0f';
+  ctx.fillRect(0, GROUND_Y, WORLD_W, 10);
+
+  if (loadedImages.slingshot) {
+    ctx.drawImage(loadedImages.slingshot, SLING_X - 38, SLING_Y - 22, 76, 145);
+  }
+
+  if (isDragging && activeBird) {
+    ctx.strokeStyle = '#fef08a';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(SLING_X - 12, SLING_Y);
+    ctx.lineTo(activeBird.position.x, activeBird.position.y);
+    ctx.lineTo(SLING_X + 14, SLING_Y);
+    ctx.stroke();
+
+    const vx = (SLING_X - activeBird.position.x) * 0.24;
+    const vy = (SLING_Y - activeBird.position.y) * 0.24;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+    for (let t = 3; t <= 36; t += 4) {
+      const px = activeBird.position.x + vx * t;
+      const py = activeBird.position.y + vy * t + 0.5 * 0.35 * t * t;
+      ctx.beginPath();
+      ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  world.bodies.forEach(body => {
+    if (!body.gameData) return;
+    const img = loadedImages[body.gameData.type];
+    if (!img) return;
+
+    ctx.save();
+    ctx.translate(body.position.x, body.position.y);
+    if (body.label === 'bird' && isFlying) {
+      ctx.rotate(Math.atan2(body.velocity.y, body.velocity.x));
+    } else {
+      ctx.rotate(body.angle);
+    }
+
+    if (body.label === 'block') {
+      if (body.gameData.hp < body.gameData.maxHp * 0.6) ctx.globalAlpha = 0.72;
+      ctx.drawImage(img, -body.gameData.w / 2, -body.gameData.h / 2, body.gameData.w, body.gameData.h);
+    } else {
+      const d = body.gameData.r * 2.4;
+      ctx.drawImage(img, -d / 2, -d / 2, d, d);
+    }
+    ctx.restore();
+  });
+
+  ctx.restore();
+}
+
+function updateHUD(lvlNum, currentScore, remainingAmmo) {
+  document.getElementById('hud-level').textContent = `LEVEL ${lvlNum}`;
+  document.getElementById('hud-score').textContent = `SCORE: ${currentScore}`;
+  const queue = document.getElementById('ammo-queue');
+  queue.innerHTML = '';
+  remainingAmmo.forEach(key => {
+    const img = document.createElement('img');
+    img.src = ASSETS[key];
+    img.className = 'ammo-icon';
+    queue.appendChild(img);
+  });
+}
+
+function showSkillHint() {
+  document.getElementById('skill-hint').classList.add('visible');
+}
+function hideSkillHint() {
+  document.getElementById('skill-hint').classList.remove('visible');
+}
+
+function showEndModal(isWin, finalScore, leftAmmo) {
+  const modal = document.getElementById('end-modal');
+  const title = document.getElementById('end-title');
+  const stars = document.getElementById('star-display');
+  const nextBtn = document.getElementById('btn-modal-next');
+
+  document.getElementById('end-score').textContent = `Score: ${finalScore}`;
+
+  if (isWin) {
+    title.textContent = 'VICTORY!';
+    title.style.color = '#4ade80';
+    stars.textContent = leftAmmo >= 2 ? '⭐⭐⭐' : leftAmmo === 1 ? '⭐⭐' : '⭐';
+    if (currentLevelIndex + 2 > unlockedLevel && currentLevelIndex + 1 < LEVELS.length) {
+      unlockedLevel = currentLevelIndex + 2;
+      localStorage.setItem('ab_unlocked', unlockedLevel);
+    }
+    nextBtn.style.display = currentLevelIndex + 1 < LEVELS.length ? 'inline-block' : 'none';
+  } else {
+    title.textContent = 'OUT OF BUFFS!';
+    title.style.color = '#f87171';
+    stars.textContent = '☆☆☆';
+    nextBtn.style.display = 'none';
+  }
+  modal.classList.add('active');
+}
+
+function renderLevelMenu() {
+  const grid = document.getElementById('level-buttons');
+  grid.innerHTML = '';
+  LEVELS.forEach((lvl, idx) => {
+    const btn = document.createElement('button');
+    const locked = lvl.id > unlockedLevel;
+    btn.className = 'lvl-btn' + (locked ? ' locked' : '');
+    btn.innerHTML = `LVL ${lvl.id}<small>${locked ? 'LOCKED' : lvl.name}</small>`;
+    if (!locked) {
+      btn.onclick = () => startLevel(idx);
+    }
+    grid.appendChild(btn);
+  });
+}
+
+function startLevel(idx) {
+  document.getElementById('end-modal').classList.remove('active');
+  document.getElementById('home-screen').classList.remove('active');
+  document.getElementById('game-screen').classList.add('active');
+  initGame(idx);
+}
+
+document.getElementById('btn-home').onclick = () => {
+  document.getElementById('end-modal').classList.remove('active');
+  document.getElementById('game-screen').classList.remove('active');
+  document.getElementById('home-screen').classList.add('active');
+  renderLevelMenu();
+};
+
+document.getElementById('btn-restart').onclick = () => startLevel(currentLevelIndex);
+document.getElementById('btn-modal-retry').onclick = () => startLevel(currentLevelIndex);
+document.getElementById('btn-modal-next').onclick = () => startLevel(currentLevelIndex + 1);
+
+preloadAssets(() => {
+  renderLevelMenu();
+  bindInputEvents();
+  renderLoop();
+});
