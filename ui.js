@@ -504,10 +504,10 @@ document.getElementById('btn-save-name').onclick = () => {
     renderLeaderboard();
   }
 };
-
+renderLevelMenu();
 preloadAssets(() => {
-  renderLevelMenu();
   bindInputEvents();
   renderLoop();
 });
+
 
