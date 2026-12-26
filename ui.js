@@ -1,9 +1,63 @@
-let unlockedLevel = parseInt(localStorage.getItem('ab_unlocked') || '1', 10);
+let unlockedStage = parseInt(localStorage.getItem('ab_unlocked_stage') || '1', 10);
+let stageScores = JSON.parse(localStorage.getItem('ab_stage_scores') || '{}');
+let playerName = localStorage.getItem('ab_player_name') || 'TORAJA WARRIOR';
+
 canvas = document.getElementById('game-canvas');
 ctx = canvas ? canvas.getContext('2d') : null;
 let flightTrail = [];
 let slingAnchorX = SLING_X;
 let slingAnchorY = SLING_Y;
+let ambientMotes = [];
+let lightningFlash = 0;
+
+for (let i = 0; i < 18; i++) {
+  ambientMotes.push({
+    x: Math.random() * WORLD_W,
+    y: Math.random() * (GROUND_Y - 20),
+    r: 1.5 + Math.random() * 2.5,
+    vx: -0.35 + Math.random() * 0.7,
+    vy: -0.25 - Math.random() * 0.45,
+    phase: Math.random() * Math.PI * 2
+  });
+}
+
+function getTotalPoints() {
+  return Object.values(stageScores).reduce((sum, val) => sum + (Number(val) || 0), 0);
+}
+
+function saveStageScore(stageId, newScore) {
+  const prev = stageScores[stageId] || 0;
+  if (newScore > prev) {
+    stageScores[stageId] = newScore;
+    localStorage.setItem('ab_stage_scores', JSON.stringify(stageScores));
+  }
+}
+
+function renderLeaderboard() {
+  const listEl = document.getElementById('rank-list');
+  const inputEl = document.getElementById('player-name-input');
+  if (inputEl) inputEl.value = playerName;
+  if (!listEl) return;
+
+  const myTotal = getTotalPoints();
+  const board = [
+    { name: 'BURAKE LEGEND', score: 125000 },
+    { name: 'TEDONG BONGA', score: 88000 },
+    { name: 'LEMO GUARDIAN', score: 54000 },
+    { name: 'SIMBUANG CHIEF', score: 28000 },
+    { name: playerName + ' (YOU)', score: myTotal, isMe: true }
+  ];
+
+  board.sort((a, b) => b.score - a.score);
+  listEl.innerHTML = '';
+  board.forEach((entry, idx) => {
+    const row = document.createElement('div');
+    row.className = 'rank-item' + (entry.isMe ? ' me' : '');
+    const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+    row.innerHTML = `<span>${medal} ${entry.name}</span><span>${entry.score.toLocaleString()} PTS</span>`;
+    listEl.appendChild(row);
+  });
+}
 
 function enterFullScreen() {
   const el = document.documentElement;
@@ -40,6 +94,7 @@ function bindInputEvents() {
   if (!canvas) return;
 
   const startDrag = (x, y) => {
+    SFX.init();
     if (levelEnded) return;
     if (isFlying) {
       triggerBirdSkill();
@@ -77,19 +132,21 @@ function bindInputEvents() {
     }
 
     const oldType = activeBird.gameData.type;
+    const isHeavy = oldType === 'buffBiker' || oldType === 'buffToraja';
     World.remove(world, activeBird);
 
     activeBird = Bodies.circle(slingAnchorX, slingAnchorY, 24, {
-      density: oldType === 'buffBiker' ? 0.005 : 0.0035,
+      density: isHeavy ? 0.0055 : 0.0035,
       restitution: 0.35,
       friction: 0.5,
       frictionAir: 0.004,
       label: 'bird'
     });
-    activeBird.gameData = { type: oldType, r: 24 };
+    activeBird.gameData = { type: oldType, r: 24, slamReady: false };
     World.add(world, activeBird);
     Body.setVelocity(activeBird, { x: dx * 0.21, y: dy * 0.21 });
 
+    SFX.launch();
     flightTrail = [];
     isFlying = true;
     showSkillHint();
@@ -121,6 +178,82 @@ function bindInputEvents() {
   }, { passive: false });
 
   canvas.addEventListener('touchcancel', endDrag);
+}
+function drawAmbientEffects(bgKey) {
+  const t = Date.now() * 0.002;
+  if (bgKey === 'bgMenhir') {
+    if (Math.random() < 0.012) lightningFlash = 0.45;
+    if (lightningFlash > 0) {
+      ctx.fillStyle = `rgba(216, 180, 254, ${lightningFlash})`;
+      ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+      lightningFlash = Math.max(0, lightningFlash - 0.04);
+    }
+  }
+
+  if (bgKey === 'bgCliff') {
+    const fogX = ((Date.now() * 0.025) % (WORLD_W + 400)) - 200;
+    ctx.fillStyle = 'rgba(226, 232, 240, 0.14)';
+    ctx.beginPath();
+    ctx.ellipse(fogX, 260, 220, 38, 0, 0, Math.PI * 2);
+    ctx.ellipse(WORLD_W - fogX, 340, 250, 42, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ambientMotes.forEach(m => {
+    m.x += m.vx + Math.sin(t + m.phase) * 0.2;
+    m.y += m.vy;
+    if (m.y < 20) m.y = GROUND_Y - 15;
+    if (m.x < 0) m.x = WORLD_W;
+    if (m.x > WORLD_W) m.x = 0;
+
+    if (bgKey === 'bgNight') {
+      ctx.fillStyle = `rgba(251, 191, 36, ${0.45 + Math.sin(t * 2 + m.phase) * 0.35})`;
+    } else if (bgKey === 'bgMenhir') {
+      ctx.fillStyle = 'rgba(192, 132, 252, 0.55)';
+    } else {
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.45)';
+    }
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+function updateAndDrawParticles() {
+  for (let i = shockwaves.length - 1; i >= 0; i--) {
+    const sw = shockwaves[i];
+    sw.r += (sw.maxR - sw.r) * 0.18;
+    sw.life -= 0.055;
+    if (sw.life <= 0) {
+      shockwaves.splice(i, 1);
+      continue;
+    }
+    ctx.save();
+    ctx.strokeStyle = sw.color;
+    ctx.globalAlpha = sw.life;
+    ctx.lineWidth = 5 * sw.life;
+    ctx.beginPath();
+    ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.18;
+    p.life -= p.decay;
+    if (p.life <= 0) {
+      particles.splice(i, 1);
+      continue;
+    }
+    ctx.save();
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.life;
+    ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+    ctx.restore();
+  }
 }
 
 function renderLoop() {
@@ -154,13 +287,15 @@ function renderLoop() {
   ctx.scale(scaleX, scaleY);
 
   const lvlBgKey = LEVELS[currentLevelIndex].bg;
-  const bgImg = loadedImages[lvlBgKey] || loadedImages[lvlBgKey === ASSETS.bgSunset ? 'bgSunset' : 'bgDay'];
+  const bgImg = loadedImages[lvlBgKey] || loadedImages.bgDay;
   if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
     ctx.drawImage(bgImg, 0, 0, WORLD_W, WORLD_H);
   } else {
     ctx.fillStyle = '#38bdf8';
     ctx.fillRect(0, 0, WORLD_W, WORLD_H);
   }
+
+  drawAmbientEffects(lvlBgKey);
 
   ctx.fillStyle = '#3f2305';
   ctx.fillRect(0, GROUND_Y, WORLD_W, WORLD_H - GROUND_Y);
@@ -235,11 +370,14 @@ function renderLoop() {
     }
   }
 
+  updateAndDrawParticles();
   ctx.restore();
 }
 
-function updateHUD(lvlNum, currentScore, remainingAmmo) {
-  document.getElementById('hud-level').textContent = `LEVEL ${lvlNum}`;
+function updateHUD(stageId, currentScore, remainingAmmo) {
+  const lvl = LEVELS[currentLevelIndex];
+  const label = lvl ? `LVL ${lvl.level}-${lvl.stage}` : `STAGE ${stageId}`;
+  document.getElementById('hud-level').textContent = label;
   document.getElementById('hud-score').textContent = `SCORE: ${currentScore}`;
   const queue = document.getElementById('ammo-queue');
   queue.innerHTML = '';
@@ -263,17 +401,19 @@ function showEndModal(isWin, finalScore, leftAmmo) {
   const title = document.getElementById('end-title');
   const stars = document.getElementById('star-display');
   const nextBtn = document.getElementById('btn-modal-next');
-
-  document.getElementById('end-score').textContent = `Score: ${finalScore}`;
+  const lvl = LEVELS[currentLevelIndex];
 
   if (isWin) {
-    title.textContent = 'VICTORY!';
+    saveStageScore(lvl.id, finalScore);
+    const isLevelEnd = lvl.stage === 5;
+    title.textContent = lvl.id === LEVELS.length ? 'CHAMPION OF TORAJA!' : (isLevelEnd ? `LEVEL ${lvl.level} CLEARED!` : `STAGE ${lvl.level}-${lvl.stage} CLEAR!`);
     title.style.color = '#4ade80';
     stars.textContent = leftAmmo >= 2 ? '⭐⭐⭐' : leftAmmo === 1 ? '⭐⭐' : '⭐';
-    if (currentLevelIndex + 2 > unlockedLevel && currentLevelIndex + 1 < LEVELS.length) {
-      unlockedLevel = currentLevelIndex + 2;
-      localStorage.setItem('ab_unlocked', unlockedLevel);
+    if (lvl.id + 1 > unlockedStage && currentLevelIndex + 1 < LEVELS.length) {
+      unlockedStage = lvl.id + 1;
+      localStorage.setItem('ab_unlocked_stage', unlockedStage);
     }
+    nextBtn.textContent = isLevelEnd ? `LEVEL ${lvl.level + 1}` : 'NEXT STAGE';
     nextBtn.style.display = currentLevelIndex + 1 < LEVELS.length ? 'inline-block' : 'none';
   } else {
     title.textContent = 'OUT OF BUFFS!';
@@ -281,22 +421,44 @@ function showEndModal(isWin, finalScore, leftAmmo) {
     stars.textContent = '☆☆☆';
     nextBtn.style.display = 'none';
   }
+
+  document.getElementById('end-score').textContent = `Stage Score: ${finalScore.toLocaleString()}`;
+  document.getElementById('end-total').textContent = `Total Points: ${getTotalPoints().toLocaleString()}`;
   modal.classList.add('active');
 }
 
 function renderLevelMenu() {
+  const totalEl = document.getElementById('home-total-score');
+  if (totalEl) totalEl.textContent = `TOTAL POINTS: ${getTotalPoints().toLocaleString()}`;
+
   const grid = document.getElementById('level-buttons');
   grid.innerHTML = '';
-  LEVELS.forEach((lvl, idx) => {
+
+  for (let lv = 1; lv <= 5; lv++) {
+    const firstStageId = (lv - 1) * 5 + 1;
+    const lastStageId = lv * 5;
+    const locked = unlockedStage < firstStageId;
+    const completed = unlockedStage > lastStageId;
+
+    let targetStageId = firstStageId;
+    let subText = 'LOCKED';
+    if (completed) {
+      targetStageId = lastStageId;
+      subText = '5/5 CLEAR';
+    } else if (!locked) {
+      targetStageId = unlockedStage;
+      const currentStg = unlockedStage - firstStageId + 1;
+      subText = `STAGE ${currentStg}/5`;
+    }
+
     const btn = document.createElement('button');
-    const locked = lvl.id > unlockedLevel;
-    btn.className = 'lvl-btn' + (locked ? ' locked' : '');
-    btn.innerHTML = `LVL ${lvl.id}<small>${locked ? 'LOCKED' : lvl.name}</small>`;
+    btn.className = 'lvl-btn' + (locked ? ' locked' : '') + (completed ? ' completed' : '');
+    btn.innerHTML = `LEVEL ${lv}<small>${subText}</small>`;
     if (!locked) {
-      btn.onclick = () => startLevel(idx);
+      btn.onclick = () => startLevel(targetStageId - 1);
     }
     grid.appendChild(btn);
-  });
+  }
 }
 
 function startLevel(idx) {
@@ -322,8 +484,4 @@ document.getElementById('btn-restart').onclick = () => startLevel(currentLevelIn
 document.getElementById('btn-modal-retry').onclick = () => startLevel(currentLevelIndex);
 document.getElementById('btn-modal-next').onclick = () => startLevel(currentLevelIndex + 1);
 
-preloadAssets(() => {
-  renderLevelMenu();
-  bindInputEvents();
-  renderLoop();
-});
+const btnSound = document.getElementById('btn-sound');
