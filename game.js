@@ -24,9 +24,6 @@ const SLING_X = 190;
 const SLING_Y = 415;
 const GROUND_Y = 515;
 
-const SLING_Y = 415;
-const GROUND_Y = 535;
-
 const SFX = {
   init() {
     if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
