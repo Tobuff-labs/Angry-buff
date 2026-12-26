@@ -443,10 +443,10 @@ function renderLevelMenu() {
     let targetStageId = firstStageId;
     let subText = 'LOCKED';
     if (completed) {
-      targetStageId = lastStageId;
+    
       subText = '5/5 CLEAR';
     } else if (!locked) {
-      targetStageId = unlockedStage;
+
       const currentStg = unlockedStage - firstStageId + 1;
       subText = `STAGE ${currentStg}/5`;
     }
