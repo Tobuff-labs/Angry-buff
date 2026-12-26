@@ -101,7 +101,7 @@ function addShockwave(x, y, maxR, color) {
     x: x,
     y: y,
     r: 12,
-    maxR: maxR || 140,
+    maxR: maxR || 95,
     color: color || '#38bdf8',
     life: 1.0
   });
@@ -203,7 +203,7 @@ function getMaterialProps(type) {
   if (type === 'ice') return { hp: 1.5, density: 0.0012, points: 100 };
   if (type === 'wood') return { hp: 3.0, density: 0.0020, points: 200 };
   if (type === 'stone') return { hp: 6.5, density: 0.0040, points: 400 };
-  return { hp: 14.0, density: 0.0080, points: 650 };
+  return { hp: 28.0, density: 0.0095, points: 650 };
 }
 
 function getBlockColor(type) {
@@ -272,7 +272,7 @@ function triggerBirdSkill() {
 }
 
 function triggerThunderSlam(x, y) {
-  addShockwave(x, y, 165, '#38bdf8');
+  addShockwave(x, y, 95, '#38bdf8');
   spawnParticles(x, y, '#38bdf8', 22, 1.5);
   spawnParticles(x, y, '#facc15', 14, 1.3);
   SFX.destroy(true);
@@ -281,17 +281,17 @@ function triggerThunderSlam(x, y) {
   bodies.forEach(b => {
     if (!b.gameData) return;
     const dist = Math.hypot(b.position.x - x, b.position.y - y);
-    if (dist <= 165) {
-      const factor = 1 - dist / 180;
+    if (dist <= 95) {
+      const factor = 1 - dist / 110;
       if (b.label === 'block') {
-        b.gameData.hp -= 16 * factor;
+        b.gameData.hp -= 13 * factor;
         if (b.gameData.hp <= 0) {
           score += b.gameData.points;
           spawnParticles(b.position.x, b.position.y, getBlockColor(b.gameData.type), 10, 1.1);
           World.remove(world, b);
         }
       } else if (b.label === 'enemy') {
-        b.gameData.hp -= 7.5 * factor;
+        b.gameData.hp -= 6.5 * factor;
         if (b.gameData.hp <= 0) {
           score += b.gameData.points;
           spawnParticles(b.position.x, b.position.y, '#ef4444', 18, 1.4);
