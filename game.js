@@ -20,7 +20,12 @@ let audioCtx = null;
 
 const WORLD_W = 1100;
 const WORLD_H = 560;
+const WORLD_W = 1100;
+const WORLD_H = 560;
 const SLING_X = 190;
+const SLING_Y = 415;
+const GROUND_Y = 515;
+
 const SLING_Y = 415;
 const GROUND_Y = 535;
 
