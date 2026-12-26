@@ -483,5 +483,32 @@ document.getElementById('btn-home').onclick = () => {
 document.getElementById('btn-restart').onclick = () => startLevel(currentLevelIndex);
 document.getElementById('btn-modal-retry').onclick = () => startLevel(currentLevelIndex);
 document.getElementById('btn-modal-next').onclick = () => startLevel(currentLevelIndex + 1);
-
 const btnSound = document.getElementById('btn-sound');
+if (btnSound) {
+  btnSound.onclick = () => {
+    soundEnabled = !soundEnabled;
+    btnSound.textContent = soundEnabled ? '🔊' : '🔇';
+  };
+}
+
+const rankModal = document.getElementById('rank-modal');
+document.getElementById('btn-open-rank').onclick = () => {
+  renderLeaderboard();
+  rankModal.classList.add('active');
+};
+document.getElementById('btn-close-rank').onclick = () => rankModal.classList.remove('active');
+document.getElementById('btn-save-name').onclick = () => {
+  const val = document.getElementById('player-name-input').value.trim();
+  if (val) {
+    playerName = val.toUpperCase();
+    localStorage.setItem('ab_player_name', playerName);
+    renderLeaderboard();
+  }
+};
+
+preloadAssets(() => {
+  renderLevelMenu();
+  bindInputEvents();
+  renderLoop();
+});
+
