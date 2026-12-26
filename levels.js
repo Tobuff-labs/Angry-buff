@@ -118,20 +118,20 @@ const LEVELS = [
     bg: 'bgSunset',
     ammo: ['buffBiker', 'buffAstro', 'buffRocket'],
     blocks: [
-      { type: 'stone', x: 690, y: 455, w: 24, h: 120 },
-      { type: 'stone', x: 790, y: 455, w: 24, h: 120 },
-      { type: 'stone', x: 740, y: 385, w: 140, h: 22 },
-      { type: 'ice', x: 710, y: 330, w: 20, h: 80 },
-      { type: 'ice', x: 770, y: 330, w: 20, h: 80 },
-      { type: 'wood', x: 740, y: 280, w: 110, h: 20 },
-      { type: 'wood', x: 910, y: 460, w: 22, h: 110 },
-      { type: 'wood', x: 990, y: 460, w: 22, h: 110 },
-      { type: 'stone', x: 950, y: 395, w: 120, h: 22 }
+      { type: 'iron', x: 675, y: 455, w: 26, h: 120, static: true },
+      { type: 'stone', x: 785, y: 455, w: 26, h: 120 },
+      { type: 'iron', x: 730, y: 385, w: 150, h: 22 },
+      { type: 'stone', x: 700, y: 330, w: 22, h: 80 },
+      { type: 'stone', x: 760, y: 330, w: 22, h: 80 },
+      { type: 'wood', x: 730, y: 280, w: 110, h: 20 },
+      { type: 'iron', x: 900, y: 460, w: 26, h: 110, static: true },
+      { type: 'stone', x: 985, y: 460, w: 24, h: 110 },
+      { type: 'iron', x: 942, y: 395, w: 125, h: 22 }
     ],
     enemies: [
-      { type: 'bearRobot', x: 740, y: 480, hp: 2.8, r: 26 },
-      { type: 'bearHalfRobot', x: 740, y: 345, hp: 1.8, r: 24 },
-      { type: 'bearRobot', x: 950, y: 480, hp: 2.8, r: 26 }
+      { type: 'bearRobot', x: 730, y: 480, hp: 3.4, r: 26 },
+      { type: 'bearRobot', x: 730, y: 345, hp: 3.0, r: 26 },
+      { type: 'bearRobot', x: 942, y: 480, hp: 3.4, r: 26 }
     ]
   },
   {
@@ -140,16 +140,18 @@ const LEVELS = [
     bg: 'bgSunset',
     ammo: ['buffAstro', 'buffRocket', 'buffToraja'],
     blocks: [
-      { type: 'iron', x: 720, y: 230, w: 120, h: 18, static: true },
-      { type: 'iron', x: 910, y: 180, w: 120, h: 18, static: true },
-      { type: 'stone', x: 770, y: 450, w: 26, h: 130 },
+      { type: 'iron', x: 700, y: 230, w: 120, h: 18, static: true },
+      { type: 'stone', x: 655, y: 185, w: 22, h: 70 },
+      { type: 'iron', x: 910, y: 175, w: 120, h: 18, static: true },
+      { type: 'stone', x: 865, y: 130, w: 22, h: 70 },
+      { type: 'iron', x: 760, y: 450, w: 26, h: 130, static: true },
       { type: 'stone', x: 890, y: 450, w: 26, h: 130 },
-      { type: 'iron', x: 830, y: 375, w: 160, h: 20 }
+      { type: 'iron', x: 825, y: 375, w: 170, h: 22 }
     ],
     enemies: [
-      { type: 'bearParachute', x: 720, y: 195, hp: 1.6, r: 24 },
-      { type: 'bearParachute', x: 910, y: 145, hp: 1.6, r: 24 },
-      { type: 'bearRobot', x: 830, y: 480, hp: 3.0, r: 26 }
+      { type: 'bearParachute', x: 710, y: 195, hp: 2.2, r: 24 },
+      { type: 'bearParachute', x: 920, y: 140, hp: 2.2, r: 24 },
+      { type: 'bearTrombo', x: 825, y: 470, hp: 5.5, r: 34 }
     ]
   },
   {
@@ -158,39 +160,38 @@ const LEVELS = [
     bg: 'bgSunset',
     ammo: ['buffToraja', 'buffBiker', 'buffRocket', 'buffAstro'],
     blocks: [
-      { type: 'stone', x: 680, y: 450, w: 26, h: 130 },
-      { type: 'stone', x: 800, y: 450, w: 26, h: 130 },
-      { type: 'stone', x: 940, y: 450, w: 26, h: 130 },
-      { type: 'iron', x: 740, y: 375, w: 150, h: 20 },
-      { type: 'stone', x: 870, y: 375, w: 170, h: 24 },
-      { type: 'ice', x: 820, y: 315, w: 20, h: 90 },
-      { type: 'ice', x: 920, y: 315, w: 20, h: 90 },
-      { type: 'stone', x: 870, y: 260, w: 140, h: 22 }
+      { type: 'iron', x: 665, y: 450, w: 26, h: 130, static: true },
+      { type: 'stone', x: 790, y: 450, w: 26, h: 130 },
+      { type: 'iron', x: 930, y: 450, w: 26, h: 130, static: true },
+      { type: 'iron', x: 798, y: 375, w: 300, h: 22 },
+      { type: 'stone', x: 730, y: 315, w: 24, h: 90 },
+      { type: 'stone', x: 870, y: 315, w: 24, h: 90 },
+      { type: 'iron', x: 800, y: 260, w: 180, h: 22 }
     ],
     enemies: [
-      { type: 'bearRobot', x: 740, y: 480, hp: 3.0, r: 26 },
-      { type: 'bearRobot', x: 870, y: 480, hp: 3.2, r: 26 },
-      { type: 'bearHalfRobot', x: 870, y: 330, hp: 2.0, r: 24 }
+      { type: 'bearRobot', x: 730, y: 480, hp: 3.6, r: 26 },
+      { type: 'bearTrombo', x: 860, y: 470, hp: 5.8, r: 34 },
+      { type: 'bearRobot', x: 800, y: 330, hp: 3.5, r: 26 }
     ]
   },
   {
     id: 9, level: 2, stage: 4,
     name: "LVL 2-4: IRON BRIDGE",
     bg: 'bgSunset',
-    ammo: ['buffRocket', 'buffToraja', 'buffBiker', 'buffClassic'],
+    ammo: ['buffRocket', 'buffToraja', 'buffBiker', 'buffAstro'],
     blocks: [
-      { type: 'iron', x: 700, y: 450, w: 24, h: 130 },
-      { type: 'stone', x: 820, y: 450, w: 26, h: 130 },
-      { type: 'iron', x: 940, y: 450, w: 24, h: 130 },
-      { type: 'iron', x: 820, y: 375, w: 270, h: 22 },
-      { type: 'stone', x: 750, y: 310, w: 24, h: 100 },
-      { type: 'stone', x: 890, y: 310, w: 24, h: 100 },
-      { type: 'wood', x: 820, y: 250, w: 180, h: 22 }
+      { type: 'iron', x: 685, y: 450, w: 26, h: 130, static: true },
+      { type: 'iron', x: 815, y: 450, w: 26, h: 130 },
+      { type: 'iron', x: 945, y: 450, w: 26, h: 130, static: true },
+      { type: 'iron', x: 815, y: 375, w: 290, h: 22 },
+      { type: 'stone', x: 745, y: 310, w: 24, h: 100 },
+      { type: 'stone', x: 885, y: 310, w: 24, h: 100 },
+      { type: 'iron', x: 815, y: 250, w: 185, h: 22 }
     ],
     enemies: [
-      { type: 'bearRobot', x: 760, y: 480, hp: 3.2, r: 26 },
-      { type: 'bearRobot', x: 880, y: 480, hp: 3.2, r: 26 },
-      { type: 'bearRobot', x: 820, y: 330, hp: 3.0, r: 26 }
+      { type: 'bearRobot', x: 750, y: 480, hp: 3.8, r: 26 },
+      { type: 'bearRobot', x: 880, y: 480, hp: 3.8, r: 26 },
+      { type: 'bearTrombo', x: 815, y: 330, hp: 5.8, r: 34 }
     ]
   },
   {
@@ -199,20 +200,20 @@ const LEVELS = [
     bg: 'bgSunset',
     ammo: ['buffToraja', 'buffRocket', 'buffBiker', 'buffAstro'],
     blocks: [
-      { type: 'stone', x: 690, y: 450, w: 26, h: 130 },
-      { type: 'stone', x: 810, y: 450, w: 26, h: 130 },
-      { type: 'stone', x: 950, y: 450, w: 26, h: 130 },
-      { type: 'iron', x: 750, y: 375, w: 150, h: 20 },
-      { type: 'stone', x: 880, y: 375, w: 170, h: 24 },
-      { type: 'ice', x: 830, y: 315, w: 20, h: 90 },
-      { type: 'ice', x: 930, y: 315, w: 20, h: 90 },
-      { type: 'wood', x: 880, y: 260, w: 140, h: 20 },
-      { type: 'iron', x: 730, y: 190, w: 120, h: 18, static: true }
+      { type: 'iron', x: 675, y: 450, w: 28, h: 130, static: true },
+      { type: 'iron', x: 805, y: 450, w: 26, h: 130 },
+      { type: 'iron', x: 945, y: 450, w: 28, h: 130, static: true },
+      { type: 'iron', x: 810, y: 375, w: 300, h: 22 },
+      { type: 'stone', x: 745, y: 315, w: 24, h: 90 },
+      { type: 'stone', x: 885, y: 315, w: 24, h: 90 },
+      { type: 'iron', x: 815, y: 260, w: 180, h: 22 },
+      { type: 'iron', x: 700, y: 185, w: 120, h: 18, static: true }
     ],
     enemies: [
-      { type: 'bearRobot', x: 750, y: 480, hp: 3.2, r: 26 },
-      { type: 'bearTrombo', x: 880, y: 470, hp: 6.0, r: 34 },
-      { type: 'bearParachute', x: 730, y: 155, hp: 1.8, r: 24 }
+      { type: 'bearTrombo', x: 740, y: 470, hp: 6.2, r: 34 },
+      { type: 'bearTrombo', x: 875, y: 470, hp: 6.2, r: 34 },
+      { type: 'bearRobot', x: 815, y: 330, hp: 3.8, r: 26 },
+      { type: 'bearParachute', x: 700, y: 150, hp: 2.5, r: 24 }
     ]
   },  {
     id: 11, level: 3, stage: 1,
@@ -220,18 +221,20 @@ const LEVELS = [
     bg: 'bgCliff',
     ammo: ['buffBiker', 'buffToraja', 'buffRocket', 'buffAstro'],
     blocks: [
-      { type: 'iron', x: 680, y: 450, w: 24, h: 130 },
-      { type: 'stone', x: 780, y: 450, w: 26, h: 130 },
-      { type: 'stone', x: 880, y: 450, w: 26, h: 130 },
-      { type: 'iron', x: 980, y: 450, w: 24, h: 130 },
-      { type: 'stone', x: 730, y: 375, w: 130, h: 22 },
-      { type: 'iron', x: 930, y: 375, w: 130, h: 20 },
-      { type: 'stone', x: 830, y: 310, w: 180, h: 22 }
+      { type: 'iron', x: 655, y: 450, w: 28, h: 130, static: true },
+      { type: 'iron', x: 775, y: 450, w: 26, h: 130 },
+      { type: 'iron', x: 895, y: 450, w: 26, h: 130 },
+      { type: 'iron', x: 990, y: 450, w: 28, h: 130, static: true },
+      { type: 'iron', x: 822, y: 375, w: 365, h: 22 },
+      { type: 'iron', x: 725, y: 310, w: 26, h: 100 },
+      { type: 'iron', x: 915, y: 310, w: 26, h: 100 },
+      { type: 'iron', x: 820, y: 250, w: 230, h: 22 }
     ],
     enemies: [
-      { type: 'bearRobot', x: 730, y: 480, hp: 3.5, r: 26 },
-      { type: 'bearRobot', x: 830, y: 480, hp: 3.5, r: 26 },
-      { type: 'bearRobot', x: 930, y: 480, hp: 3.5, r: 26 }
+      { type: 'bearRobot', x: 715, y: 480, hp: 4.5, r: 26 },
+      { type: 'bearTrombo', x: 835, y: 470, hp: 7.2, r: 34 },
+      { type: 'bearRobot', x: 942, y: 480, hp: 4.5, r: 26 },
+      { type: 'bearRobot', x: 820, y: 330, hp: 4.2, r: 26 }
     ]
   },
   {
@@ -240,18 +243,18 @@ const LEVELS = [
     bg: 'bgCliff',
     ammo: ['buffAstro', 'buffToraja', 'buffRocket', 'buffBiker'],
     blocks: [
-      { type: 'iron', x: 710, y: 240, w: 130, h: 18, static: true },
-      { type: 'iron', x: 900, y: 175, w: 130, h: 18, static: true },
-      { type: 'stone', x: 710, y: 195, w: 22, h: 70 },
-      { type: 'stone', x: 900, y: 130, w: 22, h: 70 },
-      { type: 'iron', x: 760, y: 450, w: 24, h: 130 },
-      { type: 'iron', x: 890, y: 450, w: 24, h: 130 },
-      { type: 'iron', x: 825, y: 375, w: 165, h: 22 }
+      { type: 'iron', x: 685, y: 240, w: 130, h: 18, static: true },
+      { type: 'iron', x: 895, y: 175, w: 130, h: 18, static: true },
+      { type: 'iron', x: 640, y: 195, w: 24, h: 70 },
+      { type: 'iron', x: 850, y: 130, w: 24, h: 70 },
+      { type: 'iron', x: 730, y: 450, w: 28, h: 130, static: true },
+      { type: 'iron', x: 910, y: 450, w: 28, h: 130, static: true },
+      { type: 'iron', x: 820, y: 375, w: 210, h: 22 }
     ],
     enemies: [
-      { type: 'bearParachute', x: 745, y: 205, hp: 2.0, r: 24 },
-      { type: 'bearParachute', x: 935, y: 140, hp: 2.0, r: 24 },
-      { type: 'bearTrombo', x: 825, y: 470, hp: 6.2, r: 34 }
+      { type: 'bearParachute', x: 705, y: 205, hp: 2.8, r: 24 },
+      { type: 'bearParachute', x: 915, y: 140, hp: 2.8, r: 24 },
+      { type: 'bearTrombo', x: 820, y: 470, hp: 7.5, r: 34 }
     ]
   },
   {
@@ -260,20 +263,20 @@ const LEVELS = [
     bg: 'bgCliff',
     ammo: ['buffToraja', 'buffBiker', 'buffRocket', 'buffAstro'],
     blocks: [
-      { type: 'stone', x: 670, y: 450, w: 26, h: 130 },
-      { type: 'iron', x: 760, y: 450, w: 24, h: 130 },
-      { type: 'iron', x: 860, y: 450, w: 24, h: 130 },
-      { type: 'stone', x: 960, y: 450, w: 26, h: 130 },
-      { type: 'iron', x: 815, y: 375, w: 320, h: 22 },
-      { type: 'stone', x: 730, y: 310, w: 24, h: 100 },
-      { type: 'stone', x: 900, y: 310, w: 24, h: 100 },
-      { type: 'iron', x: 815, y: 250, w: 210, h: 20 }
+      { type: 'iron', x: 645, y: 450, w: 28, h: 130, static: true },
+      { type: 'iron', x: 760, y: 450, w: 26, h: 130 },
+      { type: 'iron', x: 875, y: 450, w: 26, h: 130 },
+      { type: 'iron', x: 985, y: 450, w: 28, h: 130, static: true },
+      { type: 'iron', x: 815, y: 375, w: 370, h: 22 },
+      { type: 'iron', x: 715, y: 310, w: 26, h: 100, static: true },
+      { type: 'iron', x: 915, y: 310, w: 26, h: 100 },
+      { type: 'iron', x: 815, y: 250, w: 240, h: 22 }
     ],
     enemies: [
-      { type: 'bearRobot', x: 715, y: 480, hp: 3.6, r: 26 },
-      { type: 'bearRobot', x: 810, y: 480, hp: 3.6, r: 26 },
-      { type: 'bearRobot', x: 910, y: 480, hp: 3.6, r: 26 },
-      { type: 'bearRobot', x: 815, y: 330, hp: 3.5, r: 26 }
+      { type: 'bearTrombo', x: 702, y: 470, hp: 7.5, r: 34 },
+      { type: 'bearTrombo', x: 818, y: 470, hp: 7.5, r: 34 },
+      { type: 'bearRobot', x: 930, y: 480, hp: 4.8, r: 26 },
+      { type: 'bearRobot', x: 815, y: 330, hp: 4.6, r: 26 }
     ]
   },
   {
@@ -282,22 +285,22 @@ const LEVELS = [
     bg: 'bgCliff',
     ammo: ['buffRocket', 'buffToraja', 'buffBiker', 'buffAstro'],
     blocks: [
-      { type: 'iron', x: 720, y: 450, w: 26, h: 130 },
-      { type: 'iron', x: 840, y: 450, w: 26, h: 130 },
-      { type: 'iron', x: 960, y: 450, w: 26, h: 130 },
-      { type: 'iron', x: 840, y: 375, w: 275, h: 22 },
-      { type: 'ice', x: 760, y: 315, w: 20, h: 90 },
-      { type: 'ice', x: 920, y: 315, w: 20, h: 90 },
-      { type: 'stone', x: 840, y: 260, w: 200, h: 24 },
-      { type: 'stone', x: 800, y: 205, w: 22, h: 80 },
-      { type: 'stone', x: 880, y: 205, w: 22, h: 80 },
-      { type: 'wood', x: 840, y: 155, w: 120, h: 20 }
+      { type: 'iron', x: 695, y: 450, w: 28, h: 130, static: true },
+      { type: 'iron', x: 830, y: 450, w: 26, h: 130 },
+      { type: 'iron', x: 965, y: 450, w: 28, h: 130, static: true },
+      { type: 'iron', x: 830, y: 375, w: 300, h: 22 },
+      { type: 'iron', x: 745, y: 315, w: 26, h: 90, static: true },
+      { type: 'iron', x: 915, y: 315, w: 26, h: 90 },
+      { type: 'iron', x: 830, y: 260, w: 210, h: 24 },
+      { type: 'stone', x: 785, y: 205, w: 24, h: 80 },
+      { type: 'stone', x: 875, y: 205, w: 24, h: 80 },
+      { type: 'iron', x: 830, y: 155, w: 130, h: 20 }
     ],
     enemies: [
-      { type: 'bearTrombo', x: 780, y: 470, hp: 6.5, r: 34 },
-      { type: 'bearRobot', x: 900, y: 480, hp: 3.8, r: 26 },
-      { type: 'bearHalfRobot', x: 840, y: 330, hp: 2.2, r: 24 },
-      { type: 'bearParachute', x: 840, y: 220, hp: 2.0, r: 24 }
+      { type: 'bearTrombo', x: 762, y: 470, hp: 7.8, r: 34 },
+      { type: 'bearTrombo', x: 898, y: 470, hp: 7.8, r: 34 },
+      { type: 'bearRobot', x: 830, y: 330, hp: 4.8, r: 26 },
+      { type: 'bearParachute', x: 830, y: 220, hp: 3.0, r: 24 }
     ]
   },
   {
@@ -306,21 +309,22 @@ const LEVELS = [
     bg: 'bgCliff',
     ammo: ['buffToraja', 'buffRocket', 'buffBiker', 'buffAstro'],
     blocks: [
-      { type: 'iron', x: 680, y: 450, w: 26, h: 130 },
-      { type: 'iron', x: 810, y: 450, w: 26, h: 130 },
-      { type: 'iron', x: 950, y: 450, w: 26, h: 130 },
-      { type: 'iron', x: 815, y: 375, w: 300, h: 22 },
-      { type: 'stone', x: 730, y: 310, w: 26, h: 100 },
-      { type: 'stone', x: 815, y: 310, w: 26, h: 100 },
-      { type: 'stone', x: 900, y: 310, w: 26, h: 100 },
-      { type: 'iron', x: 815, y: 250, w: 220, h: 22 },
-      { type: 'iron', x: 720, y: 165, w: 120, h: 18, static: true }
+      { type: 'iron', x: 655, y: 450, w: 28, h: 130, static: true },
+      { type: 'iron', x: 795, y: 450, w: 26, h: 130 },
+      { type: 'iron', x: 945, y: 450, w: 28, h: 130, static: true },
+      { type: 'iron', x: 800, y: 375, w: 320, h: 22 },
+      { type: 'iron', x: 715, y: 310, w: 26, h: 100, static: true },
+      { type: 'iron', x: 810, y: 310, w: 26, h: 100 },
+      { type: 'iron', x: 905, y: 310, w: 26, h: 100 },
+      { type: 'iron', x: 810, y: 250, w: 230, h: 22 },
+      { type: 'iron', x: 690, y: 165, w: 120, h: 18, static: true }
     ],
     enemies: [
-      { type: 'bearTrombo', x: 745, y: 470, hp: 6.8, r: 34 },
-      { type: 'bearTrombo', x: 880, y: 470, hp: 6.8, r: 34 },
-      { type: 'bearRobot', x: 775, y: 330, hp: 3.8, r: 26 },
-      { type: 'bearParachute', x: 720, y: 130, hp: 2.2, r: 24 }
+      { type: 'bearTrombo', x: 725, y: 470, hp: 8.0, r: 34 },
+      { type: 'bearTrombo', x: 870, y: 470, hp: 8.0, r: 34 },
+      { type: 'bearRobot', x: 762, y: 330, hp: 5.0, r: 26 },
+      { type: 'bearRobot', x: 858, y: 330, hp: 5.0, r: 26 },
+      { type: 'bearParachute', x: 690, y: 130, hp: 3.2, r: 24 }
     ]
   },
   {
@@ -329,20 +333,22 @@ const LEVELS = [
     bg: 'bgNight',
     ammo: ['buffToraja', 'buffBiker', 'buffRocket', 'buffAstro'],
     blocks: [
+      { type: 'iron', x: 635, y: 450, w: 30, h: 130, static: true },
       { type: 'iron', x: 670, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 770, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 870, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 970, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 820, y: 375, w: 330, h: 24 },
-      { type: 'stone', x: 720, y: 310, w: 26, h: 100 },
-      { type: 'stone', x: 920, y: 310, w: 26, h: 100 },
-      { type: 'iron', x: 820, y: 250, w: 240, h: 22 }
+      { type: 'iron', x: 780, y: 450, w: 28, h: 130 },
+      { type: 'iron', x: 890, y: 450, w: 28, h: 130 },
+      { type: 'iron', x: 995, y: 450, w: 30, h: 130, static: true },
+      { type: 'iron', x: 815, y: 375, w: 390, h: 24 },
+      { type: 'iron', x: 715, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 915, y: 310, w: 28, h: 100 },
+      { type: 'iron', x: 815, y: 250, w: 240, h: 22 }
     ],
     enemies: [
-      { type: 'bearRobot', x: 720, y: 480, hp: 4.2, r: 26 },
-      { type: 'bearTrombo', x: 820, y: 470, hp: 7.0, r: 34 },
-      { type: 'bearRobot', x: 920, y: 480, hp: 4.2, r: 26 },
-      { type: 'bearRobot', x: 820, y: 330, hp: 4.0, r: 26 }
+      { type: 'bearTrombo', x: 725, y: 470, hp: 9.0, r: 34 },
+      { type: 'bearTrombo', x: 835, y: 470, hp: 9.0, r: 34 },
+      { type: 'bearRobot', x: 942, y: 480, hp: 5.5, r: 26 },
+      { type: 'bearRobot', x: 775, y: 330, hp: 5.5, r: 26 },
+      { type: 'bearRobot', x: 865, y: 330, hp: 5.5, r: 26 }
     ]
   },
   {
@@ -351,21 +357,24 @@ const LEVELS = [
     bg: 'bgNight',
     ammo: ['buffRocket', 'buffToraja', 'buffBiker', 'buffAstro'],
     blocks: [
-      { type: 'iron', x: 700, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 820, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 940, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 820, y: 375, w: 280, h: 24 },
-      { type: 'iron', x: 740, y: 310, w: 26, h: 100 },
-      { type: 'iron', x: 900, y: 310, w: 26, h: 100 },
-      { type: 'iron', x: 820, y: 250, w: 200, h: 22 },
-      { type: 'iron', x: 690, y: 185, w: 110, h: 18, static: true },
-      { type: 'iron', x: 950, y: 165, w: 110, h: 18, static: true }
+      { type: 'iron', x: 665, y: 450, w: 30, h: 130, static: true },
+      { type: 'iron', x: 815, y: 450, w: 28, h: 130 },
+      { type: 'iron', x: 965, y: 450, w: 30, h: 130, static: true },
+      { type: 'iron', x: 815, y: 375, w: 330, h: 24 },
+      { type: 'iron', x: 720, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 910, y: 310, w: 28, h: 100 },
+      { type: 'iron', x: 815, y: 250, w: 225, h: 22 },
+      { type: 'iron', x: 665, y: 185, w: 120, h: 18, static: true },
+      { type: 'iron', x: 620, y: 140, w: 26, h: 70 },
+      { type: 'iron', x: 960, y: 165, w: 120, h: 18, static: true },
+      { type: 'iron', x: 915, y: 120, w: 26, h: 70 }
     ],
     enemies: [
-      { type: 'bearTrombo', x: 760, y: 470, hp: 7.2, r: 34 },
-      { type: 'bearTrombo', x: 880, y: 470, hp: 7.2, r: 34 },
-      { type: 'bearParachute', x: 690, y: 150, hp: 2.5, r: 24 },
-      { type: 'bearParachute', x: 950, y: 130, hp: 2.5, r: 24 }
+      { type: 'bearTrombo', x: 740, y: 470, hp: 9.2, r: 34 },
+      { type: 'bearTrombo', x: 890, y: 470, hp: 9.2, r: 34 },
+      { type: 'bearRobot', x: 815, y: 330, hp: 5.8, r: 26 },
+      { type: 'bearParachute', x: 685, y: 150, hp: 3.8, r: 24 },
+      { type: 'bearParachute', x: 975, y: 130, hp: 3.8, r: 24 }
     ]
   },
   {
@@ -374,20 +383,21 @@ const LEVELS = [
     bg: 'bgNight',
     ammo: ['buffBiker', 'buffToraja', 'buffRocket', 'buffAstro'],
     blocks: [
-      { type: 'iron', x: 650, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 685, y: 450, w: 28, h: 130 },
-      { type: 'stone', x: 800, y: 450, w: 26, h: 130 },
-      { type: 'iron', x: 920, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 955, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 800, y: 375, w: 340, h: 24 },
-      { type: 'stone', x: 740, y: 310, w: 26, h: 100 },
-      { type: 'stone', x: 860, y: 310, w: 26, h: 100 },
-      { type: 'iron', x: 800, y: 250, w: 170, h: 22 }
+      { type: 'iron', x: 625, y: 450, w: 30, h: 130 },
+      { type: 'iron', x: 660, y: 450, w: 30, h: 130, static: true },
+      { type: 'iron', x: 790, y: 450, w: 28, h: 130 },
+      { type: 'iron', x: 920, y: 450, w: 30, h: 130, static: true },
+      { type: 'iron', x: 955, y: 450, w: 30, h: 130 },
+      { type: 'iron', x: 790, y: 375, w: 360, h: 24 },
+      { type: 'iron', x: 720, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 860, y: 310, w: 28, h: 100 },
+      { type: 'iron', x: 790, y: 250, w: 185, h: 22 }
     ],
     enemies: [
-      { type: 'bearTrombo', x: 745, y: 470, hp: 7.5, r: 34 },
-      { type: 'bearTrombo', x: 860, y: 470, hp: 7.5, r: 34 },
-      { type: 'bearRobot', x: 800, y: 330, hp: 4.5, r: 26 }
+      { type: 'bearTrombo', x: 725, y: 470, hp: 9.5, r: 34 },
+      { type: 'bearTrombo', x: 855, y: 470, hp: 9.5, r: 34 },
+      { type: 'bearRobot', x: 790, y: 330, hp: 6.2, r: 26 },
+      { type: 'bearRobot', x: 790, y: 215, hp: 5.5, r: 26 }
     ]
   },
   {
@@ -396,24 +406,24 @@ const LEVELS = [
     bg: 'bgNight',
     ammo: ['buffToraja', 'buffRocket', 'buffAstro', 'buffBiker'],
     blocks: [
-      { type: 'iron', x: 720, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 840, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 960, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 840, y: 375, w: 280, h: 24 },
-      { type: 'iron', x: 740, y: 310, w: 26, h: 100 },
-      { type: 'iron', x: 840, y: 310, w: 26, h: 100 },
-      { type: 'iron', x: 940, y: 310, w: 26, h: 100 },
-      { type: 'iron', x: 840, y: 250, w: 240, h: 22 },
-      { type: 'stone', x: 785, y: 195, w: 24, h: 80 },
-      { type: 'stone', x: 895, y: 195, w: 24, h: 80 },
-      { type: 'iron', x: 840, y: 145, w: 150, h: 20 }
+      { type: 'iron', x: 685, y: 450, w: 30, h: 130, static: true },
+      { type: 'iron', x: 835, y: 450, w: 28, h: 130 },
+      { type: 'iron', x: 985, y: 450, w: 30, h: 130, static: true },
+      { type: 'iron', x: 835, y: 375, w: 330, h: 24 },
+      { type: 'iron', x: 720, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 835, y: 310, w: 28, h: 100 },
+      { type: 'iron', x: 950, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 835, y: 250, w: 265, h: 22 },
+      { type: 'iron', x: 770, y: 195, w: 28, h: 80 },
+      { type: 'iron', x: 900, y: 195, w: 28, h: 80 },
+      { type: 'iron', x: 835, y: 145, w: 170, h: 20 }
     ],
     enemies: [
-      { type: 'bearTrombo', x: 780, y: 470, hp: 7.5, r: 34 },
-      { type: 'bearTrombo', x: 900, y: 470, hp: 7.5, r: 34 },
-      { type: 'bearRobot', x: 790, y: 330, hp: 4.5, r: 26 },
-      { type: 'bearRobot', x: 890, y: 330, hp: 4.5, r: 26 },
-      { type: 'bearRobot', x: 840, y: 215, hp: 4.2, r: 26 }
+      { type: 'bearTrombo', x: 760, y: 470, hp: 9.8, r: 34 },
+      { type: 'bearTrombo', x: 910, y: 470, hp: 9.8, r: 34 },
+      { type: 'bearRobot', x: 778, y: 330, hp: 6.2, r: 26 },
+      { type: 'bearRobot', x: 892, y: 330, hp: 6.2, r: 26 },
+      { type: 'bearTrombo', x: 835, y: 210, hp: 7.5, r: 32 }
     ]
   },
   {
@@ -422,158 +432,12 @@ const LEVELS = [
     bg: 'bgNight',
     ammo: ['buffToraja', 'buffBiker', 'buffRocket', 'buffAstro'],
     blocks: [
-      { type: 'iron', x: 660, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 775, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 890, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 990, y: 450, w: 28, h: 130 },
-      { type: 'iron', x: 825, y: 375, w: 360, h: 24 },
-      { type: 'iron', x: 715, y: 310, w: 26, h: 100 },
-      { type: 'iron', x: 825, y: 310, w: 26, h: 100 },
-      { type: 'iron', x: 935, y: 310, w: 26, h: 100 },
-      { type: 'iron', x: 825, y: 250, w: 260, h: 22 },
-      { type: 'iron', x: 710, y: 155, w: 120, h: 18, static: true }
-    ],
-    enemies: [
-      { type: 'bearTrombo', x: 718, y: 470, hp: 8.0, r: 34 },
-      { type: 'bearTrombo', x: 832, y: 470, hp: 8.0, r: 34 },
-      { type: 'bearRobot', x: 940, y: 480, hp: 4.8, r: 26 },
-      { type: 'bearRobot', x: 770, y: 330, hp: 4.5, r: 26 },
-      { type: 'bearParachute', x: 710, y: 120, hp: 2.8, r: 24 }
-    ]
-  },
-    {
-    id: 21, level: 5, stage: 1,
-    name: "LVL 5-1: MENHIR PERIMETER",
-    bg: 'bgMenhir',
-    ammo: ['buffToraja', 'buffRocket', 'buffBiker', 'buffAstro'],
-    blocks: [
-      { type: 'iron', x: 650, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 765, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 880, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 990, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 820, y: 375, w: 370, h: 24 },
-      { type: 'iron', x: 710, y: 310, w: 26, h: 100 },
-      { type: 'iron', x: 820, y: 310, w: 26, h: 100 },
-      { type: 'iron', x: 930, y: 310, w: 26, h: 100 },
-      { type: 'iron', x: 820, y: 250, w: 260, h: 22 }
-    ],
-    enemies: [
-      { type: 'bearTrombo', x: 708, y: 470, hp: 8.2, r: 34 },
-      { type: 'bearTrombo', x: 822, y: 470, hp: 8.2, r: 34 },
-      { type: 'bearTrombo', x: 935, y: 470, hp: 8.2, r: 34 },
-      { type: 'bearRobot', x: 765, y: 330, hp: 5.0, r: 26 },
-      { type: 'bearRobot', x: 875, y: 330, hp: 5.0, r: 26 }
-    ]
-  },
-  {
-    id: 22, level: 5, stage: 2,
-    name: "LVL 5-2: THUNDER MONOLITH",
-    bg: 'bgMenhir',
-    ammo: ['buffToraja', 'buffAstro', 'buffRocket', 'buffBiker'],
-    blocks: [
-      { type: 'iron', x: 680, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 810, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 940, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 810, y: 375, w: 300, h: 24 },
-      { type: 'iron', x: 730, y: 310, w: 28, h: 100 },
-      { type: 'iron', x: 890, y: 310, w: 28, h: 100 },
-      { type: 'iron', x: 810, y: 250, w: 200, h: 22 },
-      { type: 'iron', x: 670, y: 175, w: 120, h: 18, static: true },
-      { type: 'iron', x: 960, y: 155, w: 120, h: 18, static: true },
-      { type: 'stone', x: 640, y: 130, w: 22, h: 70 },
-      { type: 'stone', x: 990, y: 110, w: 22, h: 70 }
-    ],
-    enemies: [
-      { type: 'bearTrombo', x: 745, y: 470, hp: 8.5, r: 34 },
-      { type: 'bearTrombo', x: 875, y: 470, hp: 8.5, r: 34 },
-      { type: 'bearRobot', x: 810, y: 330, hp: 5.2, r: 26 },
-      { type: 'bearParachute', x: 685, y: 140, hp: 3.0, r: 24 },
-      { type: 'bearParachute', x: 945, y: 120, hp: 3.0, r: 24 }
-    ]
-  },
-  {
-    id: 23, level: 5, stage: 3,
-    name: "LVL 5-3: FORTRESS OF SIMBUANG",
-    bg: 'bgMenhir',
-    ammo: ['buffBiker', 'buffToraja', 'buffRocket', 'buffAstro'],
-    blocks: [
-      { type: 'iron', x: 640, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 675, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 790, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 905, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 985, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 815, y: 375, w: 380, h: 24 },
-      { type: 'iron', x: 720, y: 310, w: 28, h: 100 },
-      { type: 'iron', x: 815, y: 310, w: 28, h: 100 },
-      { type: 'iron', x: 910, y: 310, w: 28, h: 100 },
-      { type: 'iron', x: 815, y: 250, w: 230, h: 22 }
-    ],
-    enemies: [
-      { type: 'bearTrombo', x: 735, y: 470, hp: 8.8, r: 34 },
-      { type: 'bearTrombo', x: 848, y: 470, hp: 8.8, r: 34 },
-      { type: 'bearRobot', x: 945, y: 480, hp: 5.5, r: 26 },
-      { type: 'bearRobot', x: 768, y: 330, hp: 5.2, r: 26 },
-      { type: 'bearRobot', x: 862, y: 330, hp: 5.2, r: 26 }
-    ]
-  },
-  {
-    id: 24, level: 5, stage: 4,
-    name: "LVL 5-4: WRATH OF BURAKE",
-    bg: 'bgMenhir',
-    ammo: ['buffToraja', 'buffToraja', 'buffRocket', 'buffBiker'],
-    blocks: [
-      { type: 'iron', x: 660, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 780, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 900, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 1000, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 830, y: 375, w: 370, h: 24 },
-      { type: 'iron', x: 710, y: 310, w: 28, h: 100 },
-      { type: 'iron', x: 830, y: 310, w: 28, h: 100 },
-      { type: 'iron', x: 950, y: 310, w: 28, h: 100 },
-      { type: 'iron', x: 830, y: 250, w: 280, h: 22 },
-      { type: 'iron', x: 770, y: 195, w: 26, h: 80 },
-      { type: 'iron', x: 890, y: 195, w: 26, h: 80 },
-      { type: 'iron', x: 830, y: 145, w: 160, h: 20 }
-    ],
-    enemies: [
-      { type: 'bearTrombo', x: 720, y: 470, hp: 9.0, r: 34 },
-      { type: 'bearTrombo', x: 840, y: 470, hp: 9.0, r: 34 },
-      { type: 'bearTrombo', x: 950, y: 470, hp: 9.0, r: 34 },
-      { type: 'bearRobot', x: 770, y: 330, hp: 5.5, r: 26 },
-      { type: 'bearRobot', x: 890, y: 330, hp: 5.5, r: 26 },
-      { type: 'bearRobot', x: 830, y: 215, hp: 5.0, r: 26 }
-    ]
-  },
-  {
-    id: 25, level: 5, stage: 5,
-    name: "LVL 5-5: IMPOSIBLE CITADEL (FINAL)",
-    bg: 'bgMenhir',
-    ammo: ['buffToraja', 'buffBiker', 'buffRocket', 'buffAstro'],
-    blocks: [
-      { type: 'iron', x: 635, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 670, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 785, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 900, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 995, y: 450, w: 30, h: 130 },
-      { type: 'iron', x: 815, y: 375, w: 390, h: 24 },
-      { type: 'iron', x: 700, y: 310, w: 28, h: 100 },
-      { type: 'iron', x: 815, y: 310, w: 28, h: 100 },
-      { type: 'iron', x: 930, y: 310, w: 28, h: 100 },
-      { type: 'iron', x: 815, y: 250, w: 270, h: 22 },
-      { type: 'iron', x: 755, y: 195, w: 26, h: 80 },
-      { type: 'iron', x: 875, y: 195, w: 26, h: 80 },
-      { type: 'iron', x: 815, y: 145, w: 160, h: 20 },
-      { type: 'iron', x: 660, y: 160, w: 110, h: 18, static: true }
-    ],
-    enemies: [
-      { type: 'bearTrombo', x: 728, y: 470, hp: 9.5, r: 34 },
-      { type: 'bearTrombo', x: 842, y: 470, hp: 9.5, r: 34 },
-      { type: 'bearTrombo', x: 948, y: 470, hp: 9.5, r: 34 },
-      { type: 'bearRobot', x: 758, y: 330, hp: 5.8, r: 26 },
-      { type: 'bearRobot', x: 872, y: 330, hp: 5.8, r: 26 },
-      { type: 'bearTrombo', x: 815, y: 210, hp: 7.5, r: 32 },
-      { type: 'bearParachute', x: 660, y: 125, hp: 3.5, r: 24 }
-    ]
-  }
-];
-
+      { type: 'iron', x: 635, y: 450, w: 30, h: 130, static: true },
+      { type: 'iron', x: 760, y: 450, w: 28, h: 130 },
+      { type: 'iron', x: 885, y: 450, w: 28, h: 130 },
+      { type: 'iron', x: 1000, y: 450, w: 30, h: 130, static: true },
+      { type: 'iron', x: 818, y: 375, w: 395, h: 24 },
+      { type: 'iron', x: 700, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 818, y: 310, w: 28, h: 100 },
+      { type: 'iron', x: 936, y: 310, w: 28, h: 100, static: true },
+      
