@@ -426,7 +426,7 @@ const LEVELS = [
       { type: 'bearTrombo', x: 835, y: 210, hp: 7.5, r: 32 }
     ]
   },
-  {
+    {
     id: 20, level: 4, stage: 5,
     name: "LVL 4-5: NIGHTMARE TONGKONAN",
     bg: 'bgNight',
@@ -440,4 +440,154 @@ const LEVELS = [
       { type: 'iron', x: 700, y: 310, w: 28, h: 100, static: true },
       { type: 'iron', x: 818, y: 310, w: 28, h: 100 },
       { type: 'iron', x: 936, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 818, y: 250, w: 270, h: 22 },
+      { type: 'iron', x: 685, y: 155, w: 120, h: 18, static: true },
+      { type: 'iron', x: 640, y: 110, w: 26, h: 70 }
+    ],
+    enemies: [
+      { type: 'bearTrombo', x: 698, y: 470, hp: 10.2, r: 34 },
+      { type: 'bearTrombo', x: 822, y: 470, hp: 10.2, r: 34 },
+      { type: 'bearTrombo', x: 942, y: 470, hp: 10.2, r: 34 },
+      { type: 'bearRobot', x: 760, y: 330, hp: 6.5, r: 26 },
+      { type: 'bearRobot', x: 876, y: 330, hp: 6.5, r: 26 },
+      { type: 'bearParachute', x: 700, y: 120, hp: 4.2, r: 24 }
+    ]
+  },
+  {
+    id: 21, level: 5, stage: 1,
+    name: "LVL 5-1: MENHIR PERIMETER",
+    bg: 'bgMenhir',
+    ammo: ['buffToraja', 'buffRocket', 'buffBiker', 'buffAstro'],
+    blocks: [
+      { type: 'iron', x: 625, y: 450, w: 32, h: 130, static: true },
+      { type: 'iron', x: 750, y: 450, w: 30, h: 130 },
+      { type: 'iron', x: 875, y: 450, w: 30, h: 130 },
+      { type: 'iron', x: 1000, y: 450, w: 32, h: 130, static: true },
+      { type: 'iron', x: 812, y: 375, w: 405, h: 24 },
+      { type: 'iron', x: 690, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 812, y: 310, w: 28, h: 100 },
+      { type: 'iron', x: 935, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 812, y: 250, w: 280, h: 22 }
+    ],
+    enemies: [
+      { type: 'bearTrombo', x: 688, y: 470, hp: 11.0, r: 34 },
+      { type: 'bearTrombo', x: 812, y: 470, hp: 11.0, r: 34 },
+      { type: 'bearTrombo', x: 938, y: 470, hp: 11.0, r: 34 },
+      { type: 'bearRobot', x: 750, y: 330, hp: 7.0, r: 26 },
+      { type: 'bearRobot', x: 874, y: 330, hp: 7.0, r: 26 }
+    ]
+  },
+  {
+    id: 22, level: 5, stage: 2,
+    name: "LVL 5-2: THUNDER MONOLITH",
+    bg: 'bgMenhir',
+    ammo: ['buffToraja', 'buffAstro', 'buffRocket', 'buffBiker'],
+    blocks: [
+      { type: 'iron', x: 655, y: 450, w: 32, h: 130, static: true },
+      { type: 'iron', x: 810, y: 450, w: 30, h: 130 },
+      { type: 'iron', x: 965, y: 450, w: 32, h: 130, static: true },
+      { type: 'iron', x: 810, y: 375, w: 340, h: 24 },
+      { type: 'iron', x: 715, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 905, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 810, y: 250, w: 225, h: 22 },
+      { type: 'iron', x: 655, y: 175, w: 120, h: 18, static: true },
+      { type: 'iron', x: 610, y: 130, w: 28, h: 70 },
+      { type: 'iron', x: 965, y: 155, w: 120, h: 18, static: true },
+      { type: 'iron', x: 920, y: 110, w: 28, h: 70 }
+    ],
+    enemies: [
+      { type: 'bearTrombo', x: 732, y: 470, hp: 11.5, r: 34 },
+      { type: 'bearTrombo', x: 888, y: 470, hp: 11.5, r: 34 },
+      { type: 'bearTrombo', x: 810, y: 325, hp: 8.5, r: 32 },
+      { type: 'bearParachute', x: 680, y: 140, hp: 4.5, r: 24 },
+      { type: 'bearParachute', x: 980, y: 120, hp: 4.5, r: 24 }
+    ]
+  },
+  {
+    id: 23, level: 5, stage: 3,
+    name: "LVL 5-3: FORTRESS OF SIMBUANG",
+    bg: 'bgMenhir',
+    ammo: ['buffBiker', 'buffToraja', 'buffRocket', 'buffAstro'],
+    blocks: [
+      { type: 'iron', x: 615, y: 450, w: 30, h: 130 },
+      { type: 'iron', x: 650, y: 450, w: 32, h: 130, static: true },
+      { type: 'iron', x: 780, y: 450, w: 30, h: 130 },
+      { type: 'iron', x: 905, y: 450, w: 30, h: 130 },
+      { type: 'iron', x: 1005, y: 450, w: 32, h: 130, static: true },
+      { type: 'iron', x: 810, y: 375, w: 420, h: 24 },
+      { type: 'iron', x: 705, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 810, y: 310, w: 28, h: 100 },
+      { type: 'iron', x: 915, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 810, y: 250, w: 245, h: 22 }
+    ],
+    enemies: [
+      { type: 'bearTrombo', x: 715, y: 470, hp: 11.8, r: 34 },
+      { type: 'bearTrombo', x: 842, y: 470, hp: 11.8, r: 34 },
+      { type: 'bearTrombo', x: 955, y: 470, hp: 11.8, r: 34 },
+      { type: 'bearRobot', x: 758, y: 330, hp: 7.2, r: 26 },
+      { type: 'bearRobot', x: 862, y: 330, hp: 7.2, r: 26 }
+    ]
+  },
+  {
+    id: 24, level: 5, stage: 4,
+    name: "LVL 5-4: WRATH OF BURAKE",
+    bg: 'bgMenhir',
+    ammo: ['buffToraja', 'buffRocket', 'buffBiker', 'buffAstro'],
+    blocks: [
+      { type: 'iron', x: 635, y: 450, w: 32, h: 130, static: true },
+      { type: 'iron', x: 765, y: 450, w: 30, h: 130 },
+      { type: 'iron', x: 895, y: 450, w: 30, h: 130 },
+      { type: 'iron', x: 1010, y: 450, w: 32, h: 130, static: true },
+      { type: 'iron', x: 822, y: 375, w: 405, h: 24 },
+      { type: 'iron', x: 695, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 822, y: 310, w: 28, h: 100 },
+      { type: 'iron', x: 950, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 822, y: 250, w: 290, h: 22 },
+      { type: 'iron', x: 755, y: 195, w: 28, h: 80, static: true },
+      { type: 'iron', x: 890, y: 195, w: 28, h: 80, static: true },
+      { type: 'iron', x: 822, y: 145, w: 170, h: 20 }
+    ],
+    enemies: [
+      { type: 'bearTrombo', x: 700, y: 470, hp: 12.2, r: 34 },
+      { type: 'bearTrombo', x: 830, y: 470, hp: 12.2, r: 34 },
+      { type: 'bearTrombo', x: 952, y: 470, hp: 12.2, r: 34 },
+      { type: 'bearRobot', x: 758, y: 330, hp: 7.5, r: 26 },
+      { type: 'bearRobot', x: 886, y: 330, hp: 7.5, r: 26 },
+      { type: 'bearTrombo', x: 822, y: 210, hp: 9.5, r: 32 }
+    ]
+  },
+  {
+    id: 25, level: 5, stage: 5,
+    name: "LVL 5-5: IMPOSSIBLE CITADEL (FINAL)",
+    bg: 'bgMenhir',
+    ammo: ['buffToraja', 'buffBiker', 'buffRocket', 'buffAstro'],
+    blocks: [
+      { type: 'iron', x: 605, y: 450, w: 30, h: 130 },
+      { type: 'iron', x: 640, y: 450, w: 32, h: 130, static: true },
+      { type: 'iron', x: 770, y: 450, w: 30, h: 130 },
+      { type: 'iron', x: 895, y: 450, w: 30, h: 130 },
+      { type: 'iron', x: 1010, y: 450, w: 32, h: 130, static: true },
+      { type: 'iron', x: 808, y: 375, w: 435, h: 24 },
+      { type: 'iron', x: 680, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 808, y: 310, w: 28, h: 100 },
+      { type: 'iron', x: 936, y: 310, w: 28, h: 100, static: true },
+      { type: 'iron', x: 808, y: 250, w: 290, h: 22 },
+      { type: 'iron', x: 740, y: 195, w: 28, h: 80, static: true },
+      { type: 'iron', x: 876, y: 195, w: 28, h: 80, static: true },
+      { type: 'iron', x: 808, y: 145, w: 170, h: 20 },
+      { type: 'iron', x: 640, y: 155, w: 120, h: 18, static: true },
+      { type: 'iron', x: 595, y: 110, w: 28, h: 70 }
+    ],
+    enemies: [
+      { type: 'bearTrombo', x: 705, y: 470, hp: 13.0, r: 34 },
+      { type: 'bearTrombo', x: 832, y: 470, hp: 13.0, r: 34 },
+      { type: 'bearTrombo', x: 952, y: 470, hp: 13.0, r: 34 },
+      { type: 'bearRobot', x: 744, y: 330, hp: 8.0, r: 26 },
+      { type: 'bearRobot', x: 872, y: 330, hp: 8.0, r: 26 },
+      { type: 'bearTrombo', x: 808, y: 210, hp: 10.5, r: 32 },
+      { type: 'bearParachute', x: 660, y: 120, hp: 5.0, r: 24 }
+    ]
+  }
+];
+
       
