@@ -426,6 +426,38 @@ function showEndModal(isWin, finalScore, leftAmmo) {
   document.getElementById('end-total').textContent = `Total Points: ${getTotalPoints().toLocaleString()}`;
   modal.classList.add('active');
 }
+function renderLevelMenu() {
+  const totalEl = document.getElementById('home-total-score');
+  if (totalEl) totalEl.textContent = `TOTAL POINTS: ${getTotalPoints().toLocaleString()}`;
+
+  const grid = document.getElementById('level-buttons');
+  grid.innerHTML = '';
+
+  for (let lv = 1; lv <= 5; lv++) {
+    const firstStageId = (lv - 1) * 5 + 1;
+    const lastStageId = lv * 5;
+    const locked = unlockedStage < firstStageId;
+    const completed = unlockedStage > lastStageId;
+
+    let subText = 'LOCKED';
+    if (completed) {
+      subText = '5/5 CLEAR';
+    } else if (!locked) {
+      const currentStg = unlockedStage - firstStageId + 1;
+      subText = `STAGE ${currentStg}/5`;
+    }
+
+    const btn = document.createElement('button');
+    btn.className = 'lvl-btn' + (locked ? ' locked' : '') + (completed ? ' completed' : '');
+    btn.innerHTML = `LEVEL ${lv}<small>${subText}</small>`;
+    if (!locked) {
+      btn.onclick = () => startLevel(firstStageId - 1);
+    }
+    grid.appendChild(btn);
+  }
+}
+
+
 
 function renderLevelMenu() {
   const totalEl = document.getElementById('home-total-score');
@@ -440,13 +472,10 @@ function renderLevelMenu() {
     const locked = unlockedStage < firstStageId;
     const completed = unlockedStage > lastStageId;
 
-    let targetStageId = firstStageId;
     let subText = 'LOCKED';
     if (completed) {
-    
       subText = '5/5 CLEAR';
     } else if (!locked) {
-
       const currentStg = unlockedStage - firstStageId + 1;
       subText = `STAGE ${currentStg}/5`;
     }
@@ -455,7 +484,7 @@ function renderLevelMenu() {
     btn.className = 'lvl-btn' + (locked ? ' locked' : '') + (completed ? ' completed' : '');
     btn.innerHTML = `LEVEL ${lv}<small>${subText}</small>`;
     if (!locked) {
-      btn.onclick = () => startLevel(targetStageId - 1);
+      btn.onclick = () => startLevel(firstStageId - 1);
     }
     grid.appendChild(btn);
   }
